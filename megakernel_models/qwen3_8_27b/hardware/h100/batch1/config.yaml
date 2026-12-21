@@ -1,0 +1,146 @@
+model: qwen3_8_27b
+hardware: h100
+batch: 1
+contexts: [16, 128, 1024, 8192]
+precision: bf16
+max_seq: 8256
+workers: 132
+benchmark:
+  sglang: >-
+    --attention fa3 --compile --graph --memory-fraction 0.9 --linear triton --linear-prefill triton
+    --gemm auto --compile-mode max-autotune-no-cudagraphs --qk-compile-guard --capture-batches 1 2 4 8
+    16 --rounds 2 --reps 9 --warmup 3
+  vllm: >-
+    --attention FLASH_ATTN --compile --graph --memory-fraction 0.9 --flash-attn-version 3
+    --linear-prefill triton --capture-batches 1 2 4 8 16 --rounds 2 --reps 9 --warmup 3
+  warmup: 4
+runtime:
+  consumer_warps: 16
+  management_warps: 4
+  consumer_registers_per_thread: 104
+  management_registers_per_thread: 64
+  instruction_slots: 2
+  page_bytes: 10240
+  num_pages: 21
+  scratch_bytes: 6400
+accounting:
+  weight_bytes: 51243909120
+  kv_bytes_per_token: 65536
+  state_bytes: 154927104
+  embedding_bytes_per_request: 10240
+  bandwidth_gbps: 3352.3
+  state_bytes_scope: per-request logical allocation; excluded from logical MBU
+numerical:
+  require_finite: true
+  report:
+  - cosine
+  - max_abs
+  - rmse
+  - top1_match
+  hf_cosine_diagnostic: 0.999
+geometry:
+  matvec_rows: 32
+  upgate_output_rows: 16
+  ba_rows: 16
+  k_bank: 1024
+  attention_partitions: 32
+  separate_conv_tasks: 0
+  shared_norm_tasks: 0
+  state_projection_parents: 18
+  kv_banks: 2
+  kv_physical_pitch: 264
+  q_shared_pitch: 264
+  probability_shared_pitch: 72
+  state_physical_pitch: 136
+  state_pages: 8
+  state_last_block: last 8704 bytes of input page zero
+  linear_conv_owner: 32-channel input projection, taps and window in slot scratch
+  state_rows_per_page: 16
+  merge_chains: 4
+  weight_shared_pitch: 1040
+  raw_weight_rows_per_page: 4
+  warp_k_partitions: 8
+  down_k: 5888
+  down_chunks: 3
+  attention_output_projection_tiles:
+  - tiles: 8
+    k_chunks: 4
+    k_per_chunk: 1536
+  - tiles: 40
+    k_chunks: 2
+    k_per_chunk: 3072
+  - tiles: 112
+    k_chunks: 1
+    k_per_chunk: 6144
+  linear_output_projection_tiles:
+  - tiles: 2
+    k_chunks: 8
+    k_per_chunk: 768
+    heads_per_chunk: 6
+  - tiles: 6
+    k_chunks: 4
+    k_per_chunk: 1536
+    heads_per_chunk: 12
+  - tiles: 52
+    k_chunks: 2
+    k_per_chunk: 3072
+    heads_per_chunk: 24
+  - tiles: 100
+    k_chunks: 1
+    k_per_chunk: 6144
+    heads_per_chunk: 48
+  weight_release_rows: 16
+  alternate_activation_spare_pages: true
+  matvec_mbarriers_per_instruction: 8
+  linear_qkv_matvec_mbarriers: 9
+  normalized_cache_page: 20
+  normalization: First RMS projection per worker and boundary fills a 5120-BF16 CTA-local row; later tiles in
+    the same phase reuse it.
+  down_full_bank_layout: five K banks with K64 slabs and row-rotated K8 atoms across five rows per full page,
+    two rows in the last page
+  down_layout_extra_bytes: 0
+  upgate_page_order: K-bank, output tile, five-row page group, K64 slab, row, rotated K8 atom
+  upgate_layout_extra_bytes: 0
+  down_weight_pages_per_bank:
+  - 7
+  - 6
+  - 4
+  down_rows_per_weight_page:
+  - 5
+  - 6
+  - 10
+  down_activation_pages: two 6144-byte suffixes in weight pages 6 and 13
+  down_tail_prefetch: false
+  upgate_weight_pages_per_bank: 7
+  norm_cache_hit_releases_activation_pages: true
+  incoming_page_priority: down_activation_and_upgate
+  packed_shared_atom_elements: 8
+  packed_shared_slab_elements: 64
+  packed_shared_atom_rotation: row modulo eight
+  register_weight_lookahead: full K1024 fragments retained before activation readiness for UpGate and linear
+    Q/K/V/Z
+  linear_input_storage: one BF16 allocation shared by the HF QKV and Z projections, grouped by GDN key head
+    and K bank
+  linear_input_tile_pages: 7
+  linear_input_dma_bytes_per_transfer: 32768
+  linear_input_layout_extra_bytes: 0
+  contiguous_weight_window_pages: 7
+  weight_windows_per_worker: 2
+  physical_weight_window_order: alternate by instruction parity, keep norm cache on page 20
+  full_bank_transfers:
+    upgate: 2
+    linear_qkv_z: 2
+    attention_q: 2
+    lm_head: 2
+    down: 4
+    output_projections: 4
+  output_weight_storage: split region, K chunk, K bank, 32-row output tile
+  q_lm_weight_storage: groups of 16 output tiles in K-bank order
+  qk_shared_load: ldmatrix.m8n8.x2.b16
+  rms_miss: prefetch gamma, keep residual and gamma fragments until affine completes, release input pages
+schedule:
+  method: rank
+  base: unit
+weight_layout: BF16 checkpoint with contiguous page windows for UpGate, Down, linear Q/K/V/Z, attention Q, both
+  output projections and LM head
+measurement_scope: Full-logit GPU decode with hybrid-state restoration outside CUDA events.

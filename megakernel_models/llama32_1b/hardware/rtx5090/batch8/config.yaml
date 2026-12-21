@@ -1,0 +1,30 @@
+model: llama32_1b
+hardware: rtx5090
+batch: 8
+variant: split_k
+contexts: [16, 128, 1024, 8192]
+precision: bf16
+max_seq: 8256
+workers: 170
+runtime:
+  consumer_warps: 16
+  management_warps: 4
+  instruction_slots: 2
+  page_bytes: 8192
+  num_pages: 11
+accounting:
+  weight_bytes: 2471493632
+  kv_bytes_per_token: 32768
+  embedding_bytes_per_request: 4096
+  bandwidth_gbps: 1792.0
+numerical:
+  cosine_min: 0.999
+schedule:
+  method: round_robin
+benchmark:
+  sglang: >-
+    --max-model-len 9216 --rounds 3 --reps 21 --backend triton --torch-compile --mem-fraction-static
+    0.5
+  vllm: >-
+    --max-model-len 8224 --rounds 3 --reps 21 --attention-backend TRITON_ATTN --compile-mode 3
+    --gpu-memory-utilization 0.35 --prefill-token-budget 1024 --kv-cache-bytes 2181038080

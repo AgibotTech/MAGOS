@@ -1,0 +1,70 @@
+model: qwen3_8_27b
+hardware: h100
+batch: 2
+contexts: [16, 128, 1024, 8192]
+precision: bf16
+max_seq: 8256
+workers: 132
+runtime:
+  consumer_warps: 16
+  management_warps: 4
+  instruction_slots: 2
+  page_bytes: 10240
+  num_pages: 21
+  scratch_bytes: 6400
+accounting:
+  weight_bytes: 51243909120
+  kv_bytes_per_token: 65536
+  state_bytes: 154927104
+  embedding_bytes_per_request: 10240
+  bandwidth_gbps: 3352.3
+  state_bytes_scope: per-request logical allocation; excluded from primary logical MBU
+numerical:
+  require_finite: true
+  report:
+  - cosine
+  - max_abs
+  - rmse
+  - top1_match
+  hf_cosine_diagnostic: 0.999
+geometry:
+  matvec_rows: 64
+  upgate_output_rows: 32
+  ba_rows: 16
+  k_bank: 512
+  attention_partitions: 16
+  separate_conv_tasks: 0
+  shared_norm_tasks: 129
+  state_projection_parents: 10
+  kv_banks: 2
+  kv_physical_pitch: 264
+  q_shared_pitch: 264
+  probability_shared_pitch: 72
+  state_physical_pitch: 136
+  state_pages: 8
+  state_rows_per_page: 16
+  merge_chains: 4
+  down_k: 5888
+  down_chunks: 3
+  weight_stripe_k: 64
+  weight_page_m: 16
+  weight_page_k: 256
+schedule:
+  method: rank
+  builder: backward critical-path DP + two-heap heuristic
+  base: unit
+  release: false
+  noise: 0
+  affinity: 0
+  seed: 0
+  tie_break: task ID; worker accumulated cost then ID
+weight_layout: BF16 M16 x K8 tiles, clustered by K64 stripe
+measurement_scope: Full-logit GPU decode with hybrid-state restoration outside CUDA events.
+benchmark:
+  sglang: >-
+    --attention fa3 --no-compile --graph --memory-fraction 0.9 --linear triton --linear-prefill triton
+    --gemm auto --compile-mode max-autotune-no-cudagraphs --capture-batches 1 2 4 8 16 --rounds 2
+    --reps 9 --warmup 3
+  vllm: >-
+    --attention FLASH_ATTN --compile --graph --memory-fraction 0.9 --flash-attn-version 3
+    --linear-prefill triton --capture-batches 1 2 4 8 16 --rounds 2 --reps 9 --warmup 3

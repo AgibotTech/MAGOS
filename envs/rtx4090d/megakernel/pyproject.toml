@@ -1,0 +1,31 @@
+[project]
+name = "rtx4090d-batch8-megakernel"
+version = "0.1.0"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "torch==2.9.1+cu128",
+    "cuda-python==12.9.10",
+    "nvidia-cutlass-dsl==4.8.0",
+    "transformers==4.52.4",
+    "huggingface-hub==0.36.0",
+    "tokenizers==0.21.4",
+    "safetensors==0.7.0",
+    "numpy==1.24.0",
+    "PyYAML==6.0.3",
+    "tomli==2.5.0",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "public-pypi"
+url = "https://pypi.org/simple"

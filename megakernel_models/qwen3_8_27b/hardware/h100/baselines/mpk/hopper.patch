@@ -1,0 +1,94 @@
+--- a/include/mirage/persistent_kernel/tasks/hopper/task_header.cuh
++++ b/include/mirage/persistent_kernel/tasks/hopper/task_header.cuh
+@@ -24,5 +24,6 @@
+ 
+ #include "tasks/blackwell/argmax_sm100.cuh"
+ #include "tasks/blackwell/attention_sm100.cuh"
++#include "tasks/blackwell/gdn_recurrent_sm100.cuh"
+ #include "tasks/blackwell/mul_sum_add_sm100.cuh"
+ #include "tasks/blackwell/topk_softmax_sm100.cuh"
+\ No newline at end of file
+--- a/include/mirage/persistent_kernel/tasks/blackwell/gdn_conv1d_sm100.cuh
++++ b/include/mirage/persistent_kernel/tasks/blackwell/gdn_conv1d_sm100.cuh
+@@ -100,7 +100,7 @@
+     gdn_slot_is_first_chunk(mirage::runtime::RuntimeConfig const &config,
+                             int slot) {
+ #if defined(MODE_OFFLINE) || defined(MODE_ONLINE) ||                           \
+-    defined(MODE_ONLINE_NOTOKEN) || defined(MODE_ONLINE_TEST) ||               \
++    defined(MODE_ONLINE_TEST) ||               \
+     defined(MODE_ONLINE_PINNED)
+   int request_id = config.request_ids[slot];
+   if (request_id < 0) {
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -1963,7 +1963,7 @@
+   // Create events
+   cudaEventCreateWithFlags(&global_runtime_config.prepare_done_event,
+                            cudaEventDisableTiming);
+-#ifdef MODE_OFFLINE
++#if defined(MODE_OFFLINE) || defined(MODE_ONLINE_NOTOKEN)
+   cudaEventCreateWithFlags(&global_runtime_config.worker_done_event,
+                            cudaEventDisableTiming);
+   cudaEventCreateWithFlags(&global_runtime_config.scheduler_done_event,
+@@ -2175,7 +2175,7 @@
+                        global_runtime_config.scheduler_stream>>>(
+         global_runtime_config);
+ 
+-#ifdef MODE_OFFLINE
++#if defined(MODE_OFFLINE) || defined(MODE_ONLINE_NOTOKEN)
+     cudaEventRecord(global_runtime_config.worker_done_event,
+                     global_runtime_config.worker_stream);
+     cudaEventRecord(global_runtime_config.scheduler_done_event,
+@@ -2265,7 +2265,7 @@
+ #endif
+   // Free worker and scheduler streams
+   cudaEventDestroy(global_runtime_config.prepare_done_event);
+-#ifdef MODE_OFFLINE
++#if defined(MODE_OFFLINE) || defined(MODE_ONLINE_NOTOKEN)
+   cudaEventDestroy(global_runtime_config.worker_done_event);
+   cudaEventDestroy(global_runtime_config.scheduler_done_event);
+ #endif
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -105,7 +105,8 @@
+ static PyObject *launch_func(PyObject *self, PyObject *args) {
+   PyObject *py_stream;
+   cudaStream_t stream;
+-  if (!PyArg_ParseTuple(args, "O", &py_stream)) {
++  unsigned long long begin = 0, end = 0;
++  if (!PyArg_ParseTuple(args, "O|KK", &py_stream, &begin, &end)) {
+     PyErr_SetString(PyExc_TypeError, "Invalid parameters");
+     return NULL;
+   }
+@@ -165,7 +166,9 @@
+     }
+   }
+ 
++  if (begin) cudaEventRecord(reinterpret_cast<cudaEvent_t>(begin), stream);
+   launch_persistent_kernel(stream);
++  if (end) cudaEventRecord(reinterpret_cast<cudaEvent_t>(end), stream);
+ 
+   Py_RETURN_NONE;
+ }
+@@ -1171,8 +1174,8 @@
+                 f"attn_output_gate expects a fused QKVG row of {expected_in} "
+                 f"elements, got {input.dim(1)}")
+         if max_tokens_per_pass != 0:
+-            assert self.target_cc == 100, (
+-                "max_tokens_per_pass is implemented for the sm100 task only")
++            assert self.target_cc == 100 or (self.target_cc == 90 and attn_output_gate), (
++                "max_tokens_per_pass requires the gated attention task on Hopper")
+             assert max_tokens_per_pass <= input.dim(0), (
+                 "max_tokens_per_pass must not exceed the activation's leading dim")
+ 
+@@ -1200,7 +1203,9 @@
+             ],
+             tb_graph,
+         )
+-        if self.target_cc == 90:
++        if self.target_cc == 90 and attn_output_gate:
++            self.kn_graph.register_task(tb_graph, "paged_attention_sm100", params)
++        elif self.target_cc == 90:
+             self.kn_graph.register_task(tb_graph, "paged_attention_hopper", params)
+         elif self.target_cc == 100:
+             self.kn_graph.register_task(tb_graph, "paged_attention_sm100", params)

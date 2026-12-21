@@ -1,0 +1,14 @@
+model_id: Qwen/Qwen3-1.7B
+precision: bf16
+dims:
+  hidden: 2048
+  inter: 6144
+  layers: 28
+  heads: 16
+  kv_heads: 8
+  head_dim: 128
+  vocab: 151936
+  eps: 1.0e-06
+runtime: Megatemplate
+targets:
+  rtx4090d: [8]

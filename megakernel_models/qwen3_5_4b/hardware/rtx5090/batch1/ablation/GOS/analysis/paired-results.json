@@ -1,0 +1,89 @@
+{
+  "selected": "l28",
+  "contexts": [
+    {
+      "context": 16,
+      "baseline_gpu_decode_us": 6980.031967163086,
+      "candidate_gpu_decode_us": 5405.032157897949,
+      "decrease": 0.2256436384066115,
+      "speedup": 1.2913950857745986,
+      "mbu": 0.868291067611767,
+      "logits": {
+        "finite": true,
+        "cosine": 0.9999411416222825,
+        "max_abs": 0.12522506713867188,
+        "rmse": 0.02385078849497863,
+        "top1_match": true
+      },
+      "restored_replay_exact": true,
+      "historical_kv_unchanged": true
+    },
+    {
+      "context": 128,
+      "baseline_gpu_decode_us": 6994.063973426819,
+      "candidate_gpu_decode_us": 5410.272002220154,
+      "decrease": 0.2264480246712225,
+      "speedup": 1.2927379567158068,
+      "mbu": 0.8678286675661463,
+      "logits": {
+        "finite": true,
+        "cosine": 0.9999440554878851,
+        "max_abs": 0.08204793930053711,
+        "rmse": 0.019602679436241877,
+        "top1_match": true
+      },
+      "restored_replay_exact": true,
+      "historical_kv_unchanged": true
+    },
+    {
+      "context": 1024,
+      "baseline_gpu_decode_us": 7143.895983695984,
+      "candidate_gpu_decode_us": 5442.832112312317,
+      "decrease": 0.23811431119180437,
+      "speedup": 1.3125328572115358,
+      "mbu": 0.8656473405084494,
+      "logits": {
+        "finite": true,
+        "cosine": 0.9999804902947338,
+        "max_abs": 0.10504293441772461,
+        "rmse": 0.021277513491828454,
+        "top1_match": true
+      },
+      "restored_replay_exact": true,
+      "historical_kv_unchanged": true
+    },
+    {
+      "context": 8192,
+      "baseline_gpu_decode_us": 8370.67198753357,
+      "candidate_gpu_decode_us": 5646.247982978821,
+      "decrease": 0.3254725556815784,
+      "speedup": 1.4825193673334571,
+      "mbu": 0.8576748944530564,
+      "logits": {
+        "finite": true,
+        "cosine": 0.9999810637584351,
+        "max_abs": 0.09748077392578125,
+        "rmse": 0.018589233765901155,
+        "top1_match": true
+      },
+      "restored_replay_exact": true,
+      "historical_kv_unchanged": true
+    }
+  ],
+  "geometric_mean_speedup": 1.3425177840450593,
+  "geometric_mean_latency_reduction": 0.25513091008227806,
+  "method": "Median across independent ABBA and BAAB per-branch estimates.",
+  "samples": [
+    "../../searchwork/runs/final/ABBA",
+    "../../searchwork/runs/final/BAAB"
+  ],
+  "selection": "../../searchwork/runs/final/selection.json",
+  "generation_ttft_us": null,
+  "generation_tpot_us": null,
+  "continuous": {
+    "accepted": 16,
+    "steps": 16,
+    "strict_top1_match": 15,
+    "hf_maximum_match": 16
+  }
+}

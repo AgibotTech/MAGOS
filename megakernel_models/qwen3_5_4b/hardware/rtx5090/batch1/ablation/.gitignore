@@ -1,0 +1,8 @@
+!/*/log.jsonl
+!analysis/
+!**/analysis/**/log.json
+!**/analysis/**/log.jsonl
+
+# Keep timing captures local.
+/*/searchwork/runs/**/timing.pt
+/*/searchwork/.log.lock

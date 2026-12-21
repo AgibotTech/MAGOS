@@ -1,0 +1,39 @@
+# Measured device/resource configuration; MBU uses nominal 1008.1 GB/s.
+# sm_89 (Ada): no TMA, no clusters, no wgmma/tcgen05/tmem. Copies use the
+# warp-cooperative cp.async.cg instructions.
+name: rtx4090d
+device:
+  name: NVIDIA GeForce RTX 4090 D
+  vendor: nvidia
+  compute_capability:
+  - 8
+  - 9
+  arch: sm_89
+  sm_count: 114
+  warp_size: 32
+  max_threads_per_block: 1024
+  max_threads_per_sm: 1536
+  max_blocks_per_sm: 24
+  registers_per_sm: 65536
+  registers_per_block: 65536
+  max_registers_per_thread: 255
+  smem_per_sm_bytes: 102400
+  smem_per_block_optin_bytes: 101376
+  smem_reserved_per_block_bytes: 1024
+  l2_cache_bytes: 75497472
+  gmem_bytes: 25250627584
+  gmem_bandwidth_gbps: 1008.1
+  sm_clock_mhz: 2520
+features:
+  mbarrier: true
+  tma: false
+  cluster_launch: false
+  setmaxnreg: false
+  wgmma: false
+  tcgen05: false
+  tmem: false
+  mma_sync_dtypes:
+  - f16
+  - bf16
+  - tf32
+  - s8

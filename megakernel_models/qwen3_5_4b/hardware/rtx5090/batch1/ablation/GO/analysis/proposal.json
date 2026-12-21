@@ -1,0 +1,101 @@
+{
+  "number": 30,
+  "time": "2026-11-24T12:30:33.780465+00:00",
+  "snapshot": "snapshots/00030.tar.gz",
+  "id": "p30",
+  "type": "DAG",
+  "parent": "p29",
+  "idea": "Widen ordinary 16-row projection tasks to 32 rows on the dual-split, cooperative-load parent. Preserve its four 16-row scalar projection tasks and 32-row vocabulary tiles. Amortize tile setup, then compare all four contexts using the default RR for the new IDs.",
+  "diagnosis": "runs/p29/diagnosis-8192.json",
+  "basis": {
+    "sm_interval": 71,
+    "idle_sms": 42,
+    "ncu_metric": "dram_GB_s",
+    "ncu_value": 1505.6486907968635
+  },
+  "status": "retained",
+  "measurements": [
+    {
+      "context": 16,
+      "baseline_gpu_decode_us": 5627.871990203857,
+      "candidate_gpu_decode_us": 5583.359956741333,
+      "speedup": 1.0079722664860218,
+      "mbu": 0.8405585847657726,
+      "numerical_pass": true,
+      "restored_replay_exact": true,
+      "historical_kv_unchanged": true,
+      "logits": {
+        "reference": "start/asset/baselines/hf_reference.pt.gz",
+        "finite": true,
+        "cosine": 0.9999443360613998,
+        "max_abs": 0.10798072814941406,
+        "rmse": 0.0231853591564856,
+        "top1_match": true
+      }
+    },
+    {
+      "context": 128,
+      "baseline_gpu_decode_us": 5634.000062942505,
+      "candidate_gpu_decode_us": 5587.551832199097,
+      "speedup": 1.0083128053462955,
+      "mbu": 0.840294517892813,
+      "numerical_pass": true,
+      "restored_replay_exact": true,
+      "historical_kv_unchanged": true,
+      "logits": {
+        "reference": "start/asset/baselines/hf_reference.pt.gz",
+        "finite": true,
+        "cosine": 0.9999440554878851,
+        "max_abs": 0.08204793930053711,
+        "rmse": 0.019602679436241877,
+        "top1_match": true
+      }
+    },
+    {
+      "context": 1024,
+      "baseline_gpu_decode_us": 5670.399904251099,
+      "candidate_gpu_decode_us": 5625.888109207153,
+      "speedup": 1.0079119588196392,
+      "mbu": 0.8374808026582811,
+      "numerical_pass": true,
+      "restored_replay_exact": true,
+      "historical_kv_unchanged": true,
+      "logits": {
+        "reference": "start/asset/baselines/hf_reference.pt.gz",
+        "finite": true,
+        "cosine": 0.9999804902947338,
+        "max_abs": 0.10504293441772461,
+        "rmse": 0.021277513491828454,
+        "top1_match": true
+      }
+    },
+    {
+      "context": 8192,
+      "baseline_gpu_decode_us": 5883.152008056641,
+      "candidate_gpu_decode_us": 5836.2720012664795,
+      "speedup": 1.00803252603374,
+      "mbu": 0.8297497411799728,
+      "numerical_pass": true,
+      "restored_replay_exact": true,
+      "historical_kv_unchanged": true,
+      "logits": {
+        "reference": "start/asset/baselines/hf_reference.pt.gz",
+        "finite": true,
+        "cosine": 0.9999810637584351,
+        "max_abs": 0.09748077392578125,
+        "rmse": 0.018589233765901155,
+        "top1_match": true
+      }
+    }
+  ],
+  "pair": "runs/p30/pair/paired.json",
+  "profile": "runs/p30/diagnosis-8192.json",
+  "interpretation": "Retained as best. A fresh reverse-order run against p29 confirmed faster decode at every context. Two independent four-context comparisons against start showed 20.01%–30.27% lower GPU latency. Fixed-position top-1 matched 4/4; continuous argmax matched 15/16 and the remaining token was tied at the HF maximum, also observed in start.",
+  "to_start": [
+    "runs/final/start-abba/paired.json",
+    "runs/final/start-baab/paired.json"
+  ],
+  "published_asset": "asset",
+  "repeat": "runs/final/parent-baab/paired.json",
+  "verify": "runs/final/official/results.json"
+}

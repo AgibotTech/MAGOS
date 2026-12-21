@@ -1,0 +1,677 @@
+{
+  "model": "qwen3_8_27b",
+  "hardware": "h100",
+  "batch": 8,
+  "engine": "mpk",
+  "configuration": {
+    "engine": "mpk",
+    "version": "0.2.4",
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "cuda": "12.9",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "hardware": "h100",
+    "bandwidth_gbps": 3352.3,
+    "arguments": {
+      "model": "Qwen/Qwen3.8-27B",
+      "output": "build/mpk/measure-z5rbehF6/b8",
+      "batches": [
+        8
+      ],
+      "contexts": [16, 128, 1024, 8192],
+      "rounds": 2,
+      "reps": 9,
+      "warmup": 3
+    },
+    "text_dimensions": {
+      "hidden": 5120,
+      "inter": 17408,
+      "layers": 64,
+      "heads": 24,
+      "kv_heads": 4,
+      "head_dim": 256,
+      "vocab": 248320,
+      "eps": 1e-06,
+      "layer_types": [
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention"
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000.0,
+      "linear_key_heads": 16,
+      "linear_value_heads": 48,
+      "linear_key_head_dim": 128,
+      "linear_value_head_dim": 128,
+      "conv_kernel": 4
+    },
+    "checkpoint": "Qwen/Qwen3.8-27B",
+    "model_type": "qwen3_5",
+    "weights_dtype": "bfloat16",
+    "kv_dtype": "bfloat16",
+    "recurrent_dtype": "float32",
+    "tp": 1,
+    "quantization": null,
+    "tracing": false,
+    "implementation": "Mirage Persistent Kernel",
+    "source_revision": "345e41322610ae6cf46801b379adcef9270e288c",
+    "workers": 128,
+    "schedulers": 16,
+    "page_tokens": 64,
+    "mode": "online_notoken",
+    "actual_precision_flags": {
+      "float32_matmul_precision": "high",
+      "allow_tf32": true,
+      "allow_bf16_reduced_precision_reduction": true
+    }
+  },
+  "results": [
+    {
+      "batch": 8,
+      "context": 16,
+      "gpu_decode_us": 24914.352416992188,
+      "round_medians_us": [
+        24889.728546142578,
+        24938.976287841797
+      ],
+      "logical_bytes": 51252379648,
+      "mbu": 0.6136511523805801,
+      "numerical_pass": true,
+      "numerics": {
+        "cosine": 0.9999108909794792,
+        "max_abs": 0.21875,
+        "max_rel": 2725.5542168674697,
+        "rmse": 0.049280394490242026,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9999784857266687,
+            "max_abs": 0.125,
+            "max_rel": 943.9640287769785,
+            "rmse": 0.017840012092490875,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999713861618167,
+            "max_abs": 0.125,
+            "max_rel": 1997.0487804878048,
+            "rmse": 0.033358436209152395,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999911543070327,
+            "max_abs": 0.078125,
+            "max_rel": 329.42105263157896,
+            "rmse": 0.018223023417303794,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999788462028014,
+            "max_abs": 0.15625,
+            "max_rel": 2725.5542168674697,
+            "rmse": 0.032896819439769236,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999108909794792,
+            "max_abs": 0.21875,
+            "max_rel": 1689.5106382978724,
+            "rmse": 0.049280394490242026,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999988651561453,
+            "max_abs": 0.09375,
+            "max_rel": 164.7704918032787,
+            "rmse": 0.019939481667971184,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999983814826371,
+            "max_abs": 0.09375,
+            "max_rel": 1190.7241379310344,
+            "rmse": 0.017915388544164502,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999976147007909,
+            "max_abs": 0.125,
+            "max_rel": 1620.3333333333333,
+            "rmse": 0.026980387745492437,
+            "finite": true,
+            "top1_match": true
+          }
+        ]
+      },
+      "replay_exact": true,
+      "ttft_us": null,
+      "tpot_us": null,
+      "comparison": {
+        "magos": {
+          "gpu_decode_us": 18494.752883911133,
+          "mbu": 0.8266518167324657,
+          "throughput_ratio_mpk_over_engine": 0.7423332773962557
+        },
+        "vllm": {
+          "gpu_decode_us": 19751.376152038574,
+          "mbu": 0.7740585240145493,
+          "throughput_ratio_mpk_over_engine": 0.7927710028926002
+        },
+        "sglang": {
+          "gpu_decode_us": 20311.856269836426,
+          "mbu": 0.7526993529492059,
+          "throughput_ratio_mpk_over_engine": 0.8152672776669584
+        }
+      },
+      "samples_us": [
+        [24905.824661254883, 24822.080612182617, 25405.2791595459, 24889.728546142578, 24917.343139648438, 24836.03286743164, 24863.487243652344, 24970.56007385254, 24676.992416381836],
+        [24736.928939819336, 24710.655212402344, 24717.119216918945, 24938.976287841797, 24919.93522644043, 25715.295791625977, 25230.49545288086, 24985.31150817871, 25063.039779663086]
+      ],
+      "state_replay_exact": true
+    },
+    {
+      "batch": 8,
+      "context": 128,
+      "gpu_decode_us": 24985.472679138184,
+      "round_medians_us": [
+        25013.120651245117,
+        24957.82470703125
+      ],
+      "logical_bytes": 51311099904,
+      "mbu": 0.6126054798522667,
+      "numerical_pass": false,
+      "numerics": {
+        "cosine": 0.9969030106249436,
+        "max_abs": 1.859375,
+        "max_rel": 39480.51807228916,
+        "rmse": 0.3821894904571714,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9997581481922221,
+            "max_abs": 0.4375,
+            "max_rel": 10255.73381294964,
+            "rmse": 0.07442093614398992,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9991110957354317,
+            "max_abs": 0.5625,
+            "max_rel": 39480.51807228916,
+            "rmse": 0.12832075341279317,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999335068113904,
+            "max_abs": 0.171875,
+            "max_rel": 2487.27947473526,
+            "rmse": 0.028749050308416603,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999672829144755,
+            "max_abs": 0.75,
+            "max_rel": 4035.204379562044,
+            "rmse": 0.08112150833085985,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998347146616293,
+            "max_abs": 0.375,
+            "max_rel": 616.2710280373832,
+            "rmse": 0.07013650139775665,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9969030106249436,
+            "max_abs": 1.859375,
+            "max_rel": 3864.70281124498,
+            "rmse": 0.3821894904571714,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999072517465225,
+            "max_abs": 0.4375,
+            "max_rel": 526.7538461538461,
+            "rmse": 0.059532770845757726,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999895280986058,
+            "max_abs": 0.3515625,
+            "max_rel": 4135.756218905472,
+            "rmse": 0.05753999388289574,
+            "finite": true,
+            "top1_match": true
+          }
+        ]
+      },
+      "replay_exact": true,
+      "ttft_us": null,
+      "tpot_us": null,
+      "comparison": {
+        "magos": {
+          "gpu_decode_us": 18511.26480102539,
+          "mbu": 0.8268607058709079,
+          "throughput_ratio_mpk_over_engine": 0.7408811127468289
+        },
+        "vllm": {
+          "gpu_decode_us": 19778.4481048584,
+          "mbu": 0.7738846545892196,
+          "throughput_ratio_mpk_over_engine": 0.7915979160711484
+        },
+        "sglang": {
+          "gpu_decode_us": 20321.855545043945,
+          "mbu": 0.7531909399716209,
+          "throughput_ratio_mpk_over_engine": 0.8133468518292967
+        }
+      },
+      "samples_us": [
+        [24894.11163330078, 25041.59927368164, 24887.136459350586, 25599.775314331055, 25139.488220214844, 25095.42465209961, 25013.120651245117, 24914.207458496094, 24883.487701416016],
+        [24957.82470703125, 24887.615203857422, 24884.35173034668, 24666.879653930664, 24736.99188232422, 25032.15980529785, 25222.143173217773, 25263.04054260254, 25074.016571044922]
+      ],
+      "state_replay_exact": true
+    },
+    {
+      "batch": 8,
+      "context": 1024,
+      "gpu_decode_us": 26538.864135742188,
+      "round_medians_us": [
+        26479.29573059082,
+        26598.432540893555
+      ],
+      "logical_bytes": 51780861952,
+      "mbu": 0.5820282536743604,
+      "numerical_pass": false,
+      "numerics": {
+        "cosine": 0.9501683083728139,
+        "max_abs": 8.953125,
+        "max_rel": 128970.24064171124,
+        "rmse": 1.6242169746951285,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9986769972019037,
+            "max_abs": 1.125,
+            "max_rel": 15246.883211678833,
+            "rmse": 0.2509939941063603,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998921804078074,
+            "max_abs": 0.484375,
+            "max_rel": 1082.9622641509434,
+            "rmse": 0.062051379127931156,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998134104661298,
+            "max_abs": 0.59375,
+            "max_rel": 510.9186991869919,
+            "rmse": 0.09805479352420815,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9974676577974102,
+            "max_abs": 1.7783203125,
+            "max_rel": 88287.83937823834,
+            "rmse": 0.32737373441163103,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9996072093955931,
+            "max_abs": 0.375,
+            "max_rel": 16661.134831460673,
+            "rmse": 0.07522159053561857,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999433743410963,
+            "max_abs": 0.484375,
+            "max_rel": 6572.827160493827,
+            "rmse": 0.05040475995417529,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9996888180078308,
+            "max_abs": 0.46875,
+            "max_rel": 7960.70281124498,
+            "rmse": 0.050789111544554184,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9501683083728139,
+            "max_abs": 8.953125,
+            "max_rel": 128970.24064171124,
+            "rmse": 1.6242169746951285,
+            "finite": true,
+            "top1_match": true
+          }
+        ]
+      },
+      "replay_exact": true,
+      "ttft_us": null,
+      "tpot_us": null,
+      "comparison": {
+        "magos": {
+          "gpu_decode_us": 18694.271087646484,
+          "mbu": 0.826262156732839,
+          "throughput_ratio_mpk_over_engine": 0.7044111229489015
+        },
+        "vllm": {
+          "gpu_decode_us": 19929.872512817383,
+          "mbu": 0.7750360037422822,
+          "throughput_ratio_mpk_over_engine": 0.75096931092752
+        },
+        "sglang": {
+          "gpu_decode_us": 20500.927925109863,
+          "mbu": 0.753447297793198,
+          "throughput_ratio_mpk_over_engine": 0.7724870145252181
+        }
+      },
+      "samples_us": [
+        [26453.50456237793, 26307.615280151367, 26463.775634765625, 26479.29573059082, 26477.888107299805, 26749.439239501953, 26506.784439086914, 26859.872817993164, 26523.584365844727],
+        [26622.848510742188, 26632.352828979492, 26807.071685791016, 26352.031707763672, 26613.567352294922, 26449.920654296875, 26402.87971496582, 26598.432540893555, 26405.567169189453]
+      ],
+      "state_replay_exact": true
+    },
+    {
+      "batch": 8,
+      "context": 8192,
+      "gpu_decode_us": 38991.55235290527,
+      "round_medians_us": [
+        39160.89630126953,
+        38822.208404541016
+      ],
+      "logical_bytes": 55538958336,
+      "mbu": 0.4248976480182801,
+      "numerical_pass": false,
+      "numerics": {
+        "cosine": 0.9986403855098137,
+        "max_abs": 1.41796875,
+        "max_rel": 12715.666666666666,
+        "rmse": 0.27756013007984576,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9987645483325305,
+            "max_abs": 1.1875,
+            "max_rel": 12715.666666666666,
+            "rmse": 0.27756013007984576,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9986403855098137,
+            "max_abs": 1.41796875,
+            "max_rel": 2191.225352112676,
+            "rmse": 0.2507338030851691,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998956913455361,
+            "max_abs": 0.22265625,
+            "max_rel": 1284.8208955223881,
+            "rmse": 0.05214398211643054,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9987404530179373,
+            "max_abs": 0.8125,
+            "max_rel": 3441.64,
+            "rmse": 0.18966010430926303,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998468674825667,
+            "max_abs": 0.4375,
+            "max_rel": 12378.04347826087,
+            "rmse": 0.06821179986811311,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999884597953493,
+            "max_abs": 0.40625,
+            "max_rel": 566.2850678733032,
+            "rmse": 0.07810110777188271,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999787526877225,
+            "max_abs": 0.25,
+            "max_rel": 466.26141078838174,
+            "rmse": 0.03183497014801137,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999910188064274,
+            "max_abs": 0.625,
+            "max_rel": 1660.5849056603774,
+            "rmse": 0.06553070260843019,
+            "finite": true,
+            "top1_match": true
+          }
+        ]
+      },
+      "replay_exact": true,
+      "ttft_us": null,
+      "tpot_us": null,
+      "comparison": {
+        "magos": {
+          "gpu_decode_us": 20050.207138061523,
+          "mbu": 0.8262966448800909,
+          "throughput_ratio_mpk_over_engine": 0.5142192584842695
+        },
+        "vllm": {
+          "gpu_decode_us": 21154.080390930176,
+          "mbu": 0.7831784025191838,
+          "throughput_ratio_mpk_over_engine": 0.5425298331153512
+        },
+        "sglang": {
+          "gpu_decode_us": 21731.599807739258,
+          "mbu": 0.7623653589199146,
+          "throughput_ratio_mpk_over_engine": 0.5573412315326817
+        }
+      },
+      "samples_us": [
+        [39559.23080444336, 38535.19821166992, 38893.60046386719, 38837.982177734375, 39487.35809326172, 39160.89630126953, 38813.697814941406, 39261.470794677734, 39177.05535888672],
+        [38974.68948364258, 38912.353515625, 38662.27340698242, 38444.671630859375, 38337.345123291016, 38596.00067138672, 38822.208404541016, 39218.177795410156, 39309.05532836914]
+      ],
+      "state_replay_exact": true
+    }
+  ],
+  "compiled_graph": {
+    "status": "compiled",
+    "bindings": "shape_only",
+    "architecture": "sm_90a",
+    "batch": 8,
+    "layers": 64,
+    "max_seq_length": 8256,
+    "tasks": 117699,
+    "workers": 128,
+    "schedulers": 16
+  },
+  "layer_check_scope": "Checkpoint layers 0 (GDN) and 3 (GQA), both dense MLPs, final norm and full LM head. HF reference uses the same two layers.",
+  "layer_checks": [
+    {
+      "batch": 8,
+      "context": 16,
+      "layers": [
+        0,
+        3
+      ],
+      "requests": 8,
+      "vocab": 248320,
+      "workers": 64,
+      "schedulers": 8,
+      "replay_exact": true,
+      "numerics": {
+        "cosine": 0.9999984874365473,
+        "max_abs": 0.0625,
+        "max_rel": 94.05882352941177,
+        "rmse": 0.005775592066565081,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9999987444783872,
+            "max_abs": 0.0625,
+            "max_rel": 24.86122448979592,
+            "rmse": 0.005298755376663042,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999986952481612,
+            "max_abs": 0.0625,
+            "max_rel": 94.05882352941177,
+            "rmse": 0.005659280673038024,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999990713092786,
+            "max_abs": 0.0625,
+            "max_rel": 11.91566265060241,
+            "rmse": 0.004575198046314953,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999985185685916,
+            "max_abs": 0.0625,
+            "max_rel": 11.25974025974026,
+            "rmse": 0.005718629543757459,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999988758146567,
+            "max_abs": 0.0625,
+            "max_rel": 6.254901960784314,
+            "rmse": 0.0049335728498035684,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999993772225758,
+            "max_abs": 0.0625,
+            "max_rel": 16.61904761904762,
+            "rmse": 0.0037572117783827258,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999984874365473,
+            "max_abs": 0.0625,
+            "max_rel": 12.77639751552795,
+            "rmse": 0.005775592066565081,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999990676739217,
+            "max_abs": 0.0625,
+            "max_rel": 3.912280701754386,
+            "rmse": 0.004491667588073581,
+            "finite": true,
+            "top1_match": true
+          }
+        ]
+      }
+    }
+  ],
+  "measured_at": "2026-11-28T23:56:41+08:00",
+  "status": "measured"
+}

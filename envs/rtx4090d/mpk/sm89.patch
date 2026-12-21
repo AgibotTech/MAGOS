@@ -1,0 +1,10 @@
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -890,6 +890,6 @@
+         tb_graph.new_input(output, (0, -1, -1), 1, True)
+         self.kn_graph.customized([input, weight, output], tb_graph)
+-        if self.target_cc == 120:
++        if self.target_cc in (89, 120):
+             import struct
+             eps_bits = struct.unpack("i", struct.pack("f", eps))[0]
+             self.kn_graph.register_task(tb_graph, "rmsnorm", [eps_bits])

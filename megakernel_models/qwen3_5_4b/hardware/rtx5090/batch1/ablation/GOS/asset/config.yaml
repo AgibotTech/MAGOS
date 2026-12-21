@@ -1,0 +1,36 @@
+model: qwen3_5_4b
+hardware: rtx5090
+batch: 1
+implementation: megakernel_models/qwen3_5_4b/hardware/rtx5090/batch1/ablation/GOS/kernel
+variant: GOS
+contexts:
+- 16
+- 128
+- 1024
+- 8192
+max_seq: 8256
+precision: bf16
+workers: 170
+runtime:
+  consumer_warps: 16
+  management_warps: 4
+  instruction_slots: 2
+  page_bytes: 5632
+  num_pages: 14
+  scratch_bytes: 6528
+  max_dynamic_semaphores: 12
+numerical:
+  cosine_min: 0.999
+  require_top1: true
+accounting:
+  weight_bytes: 8409579520
+  kv_bytes_per_token: 32768
+  state_bytes: 51904512
+  embedding_bytes_per_request: 5120
+  bandwidth_gbps: 1792.0
+environment: megakernel_qwen35
+benchmark:
+  engines: [megakernel]
+  module: megakernel_models.qwen3_5_4b.hardware.rtx5090.benchmark
+  output_dir: build/ablation-GOS/reproduction
+  input_tokens: megakernel_models/qwen3_5_4b/hardware/rtx5090/batch1/ablation/GOS/asset/baselines/inputs.json

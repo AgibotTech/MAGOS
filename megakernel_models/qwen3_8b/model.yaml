@@ -1,0 +1,7 @@
+model_id: Qwen/Qwen3-8B
+revision: b968826d9c46dd6066d109eabc6255188de91218
+source_config: megakernel_models/qwen3_8b/hf_config.json
+precision: bf16
+runtime: Megatemplate
+targets:
+  rtx5090: [8]

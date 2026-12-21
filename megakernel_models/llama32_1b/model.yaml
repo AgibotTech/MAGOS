@@ -1,0 +1,8 @@
+model_id: meta-llama/Llama-3.2-1B-Instruct
+source_config: megakernel_models/llama32_1b/hf_config.json
+precision: bf16
+runtime: Megatemplate
+targets:
+  h100: [1]
+  rtx4090d: [8]
+  rtx5090: [8]

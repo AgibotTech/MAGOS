@@ -1,0 +1,23 @@
+/tmp/
+/history/
+log.json
+log.jsonl
+/.venv/
+/envs/*/*/.venv
+**/analysis/
+**/searchwork/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+/build/
+/dist/
+.DS_Store
+._*
+*.safetensors
+/HFmodel/
+
+# Hardware profiler traces can embed host identifiers and absolute paths.
+*.ncu-rep
+*.nsys-rep
+*.sqlite

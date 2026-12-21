@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "magos"
+version = "0.1.0"
+description = "Autonomous megakernel optimization agent and decode runtimes for LLMs."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "pyyaml>=6.0.2",
+    "numpy>=1.24,<3",
+    "safetensors>=0.5.3",
+    "huggingface-hub>=0.35.3",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "torch>=2.5",
+    "nvidia-cutlass-dsl>=4.6.2",
+    "cuda-python>=12.4",
+]
+hf = [
+    "transformers>=5.0,<6",
+    "accelerate>=1.8",
+    "einops>=0.8.1",
+]
+hf-v4 = [
+    "transformers>=4.51,<5",
+    "accelerate>=1.8",
+    "einops>=0.8.1",
+]
+plot = [
+    "matplotlib>=3.8",
+]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+magos = "megakernel_models.__main__:main"
+
+[tool.setuptools]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+
+[tool.setuptools.packages.find]
+include = ["megakernel_models*", "Megatemplate*", "agent*"]
+exclude = ["tests*", "envs*", "paper*", "*.searchwork", "*.searchwork.*", "*.analysis", "*.analysis.*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.yml", "*.json", "*.xz", "*.toml"]
+
+[tool.uv]
+conflicts = [[{extra = "hf"}, {extra = "hf-v4"}]]

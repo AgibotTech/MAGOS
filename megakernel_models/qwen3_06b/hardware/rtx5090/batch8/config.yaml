@@ -1,0 +1,31 @@
+model: qwen3_06b
+hardware: rtx5090
+batch: 8
+variant: parallel_headnorm
+contexts: [16, 128, 1024, 8192]
+precision: bf16
+max_seq: 8256
+workers: 170
+runtime:
+  prefetch_depth: 1
+  consumer_warps: 16
+  management_warps: 4
+  instruction_slots: 2
+  page_bytes: 8192
+  num_pages: 11
+accounting:
+  weight_bytes: 1191968768
+  kv_bytes_per_token: 114688
+  embedding_bytes_per_request: 2048
+  bandwidth_gbps: 1792.0
+numerical:
+  cosine_min: 0.999
+measurement_scope: fixed-position complete GPU decode of 8 concurrent requests (same context, distinct prompts)
+  to all logits; detailed tracing off
+benchmark:
+  sglang: >-
+    --max-model-len 9216 --rounds 5 --reps 31 --backend flashinfer --torch-compile
+    --mem-fraction-static 0.5
+  vllm: >-
+    --max-model-len 9216 --rounds 5 --reps 31 --attention-backend TRITON_ATTN --compile-mode 3
+    --gpu-memory-utilization 0.35

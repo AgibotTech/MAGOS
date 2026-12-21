@@ -1,0 +1,95 @@
+model: qwen3_8_27b
+hardware: h100
+batch: 8
+contexts: [16, 128, 1024, 8192]
+precision: bf16
+max_seq: 8256
+workers: 132
+runtime:
+  consumer_warps: 16
+  management_warps: 4
+  instruction_slots: 2
+  page_bytes: 16640
+  num_pages: 10
+  scratch_bytes: 8192
+accounting:
+  weight_bytes: 51243909120
+  kv_bytes_per_token: 65536
+  state_bytes: 154927104
+  embedding_bytes_per_request: 10240
+  bandwidth_gbps: 3352.3
+  state_bytes_scope: per-request allocation; excluded from logical MBU
+numerical:
+  require_finite: true
+  report:
+  - cosine
+  - max_abs
+  - rmse
+  - top1_match
+  hf_cosine_diagnostic: 0.999
+geometry:
+  weight_rows_per_page: 16
+  matvec_rows: 64
+  upgate_output_rows: 32
+  ba_rows: 16
+  k_bank: 512
+  attention_partitions: 4
+  separate_conv_tasks: 0
+  shared_norm_tasks: 1032
+  state_projection_parents: 10
+  kv_banks: 2
+  q_shared_pitch: 264
+  probability_shared_pitch: 72
+  state_physical_pitch: 128
+  state_pages: 4
+  state_rows_per_page: 32
+  merge_chains: 4
+  matvec_mma_warps: 4
+  ba_mma_warps: 1
+  epilogue_warps: 8
+  matvec_weight_rows_per_page: 16
+  down_k: 5888
+  down_chunks: 3
+  state_page_columns: 32
+  state_layout: warp-major, vector-of-four FP32 per lane
+  shared_norm_tasks_per_boundary: 8
+  shared_norm_requests_per_task: 1
+  shared_norm_gamma_page: 8
+  activation_layout: K8 groups x 8 requests x 8 values
+  activation_bytes_per_full_bank: 8192
+  weight_bytes_per_full_page: 16384
+  weight_copy: eight lanes per M16, one K64 stripe each on a full bank
+  attention_block_tokens: 64
+  weight_cluster_groups: 64
+  lm_head_cluster_groups: 32
+  unclustered_projections:
+  - K
+  - V
+  - linear B
+  - linear A
+  historical_kv_l2_policy: evict_first
+  weight_l2_policy: evict_last
+  weight_dma_pieces_per_m16: 8
+  state_load_issuers: lanes 0-5 convolution, 6 gamma, 7-10 recurrent-state pages
+  state_store_issuers: 4
+  singleton_attention_partial: direct V and MMA QK log-sum-exp
+  weight_stripe_k: 64
+  kv_pair_pitch_bf16: 520
+  kv_tokens_per_page: 16
+  kv_layout: layer, request, head, token, [K256, V256, pad8]
+  matvec_bank_arrivals: 2
+  attention_merge: two warps per query head, aligned FP32x4 loads, ascending split order
+schedule:
+  method: head-major
+  description: Group QKV projections by KV head, prioritize K/V within each group, and assign the earliest ready
+    heads to workers with the fewest local QKV projections.
+weight_layout: BF16 M16 x K8 tiles; adjacent M16 groups interleaved in K64 stripes
+measurement_scope: Full-logit GPU decode with hybrid-state restoration outside CUDA events.
+benchmark:
+  sglang: >-
+    --attention fa3 --no-compile --graph --memory-fraction 0.9 --linear triton --linear-prefill triton
+    --gemm auto --compile-mode max-autotune-no-cudagraphs --capture-batches 1 2 4 8 16 --rounds 2
+    --reps 9 --warmup 3
+  vllm: >-
+    --attention FLASH_ATTN --compile --graph --memory-fraction 0.9 --flash-attn-version 3
+    --linear-prefill triton --capture-batches 1 2 4 8 16 --rounds 2 --reps 9 --warmup 3

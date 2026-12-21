@@ -1,0 +1,4 @@
+{
+  "format": "task-dag/xz",
+  "payload": "dag.json.xz"
+}

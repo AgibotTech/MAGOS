@@ -1,0 +1,9 @@
+[submodule "third_party/hazy"]
+	path = third_party/hazy
+	url = https://github.com/HazyResearch/Megakernels.git
+[submodule "third_party/mpk"]
+	path = third_party/mpk
+	url = https://github.com/mirage-project/mirage.git
+[submodule "third_party/kda"]
+	path = third_party/kda
+	url = https://github.com/NVlabs/kda.git

@@ -1,0 +1,12 @@
+Identifier: "DramBandwidth"
+DisplayName: "DRAM bandwidth samples"
+Description: "Device-wide DRAM read and write bytes in the same PM sampling pass."
+Order: 1
+Body {
+  DisplayName: "DRAM"
+  Items { Timeline { MetricGroups {
+    Label: "Bytes"
+    MetricRows { Metrics { Label: "Read" Name: "pmsampling:dram__bytes_op_read.sum" Groups: "dram" } }
+    MetricRows { Metrics { Label: "Write" Name: "pmsampling:dram__bytes_op_write.sum" Groups: "dram" } }
+  } } }
+}

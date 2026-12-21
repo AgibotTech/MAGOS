@@ -1,0 +1,29 @@
+model: llama32_1b
+implementation: megakernel_models.llama32_1b.hardware.h100.batch1.hazy
+hardware: h100
+batch: 1
+baseline: hazy
+contexts: [16, 128, 1024, 8192]
+accounting:
+  weight_bytes: 2471493632
+  kv_bytes_per_token: 32768
+  embedding_bytes_per_request: 4096
+numerical:
+  cosine_min: 0.999
+workers: 132
+precision: bf16
+max_seq: 16384
+schedule:
+  method: hazy_latency_round_robin
+  instruction_words: 32
+  attention_partitions: 1
+runtime:
+  consumer_warps: 16
+  management_warps: 4
+  instruction_slots: 2
+  page_bytes: 16384
+  num_pages: 13
+  scratch_bytes: 4096
+  matvec_stages: 3
+  matvec_output_rows: 16
+  attention_tile_tokens: 16

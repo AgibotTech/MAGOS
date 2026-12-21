@@ -1,0 +1,26 @@
+model: llama32_3b
+hardware: rtx4090d
+batch: 8
+contexts: [16, 128, 1024, 8192]
+precision: bf16
+max_seq: 8256
+workers: 114
+runtime:
+  consumer_warps: 16
+  management_warps: 4
+  instruction_slots: 2
+  page_bytes: 8192
+  num_pages: 11
+accounting:
+  weight_bytes: 6425149440
+  kv_bytes_per_token: 114688
+  embedding_bytes_per_request: 6144
+  bandwidth_gbps: 1008.1
+numerical:
+  cosine_min: 0.999
+  require_top1: true
+benchmark:
+  sglang: >-
+    --backend flashinfer --compile --graph --rounds 5 --reps 31
+  vllm: >-
+    --backend FLASHINFER --compile --graph --rounds 5 --reps 31

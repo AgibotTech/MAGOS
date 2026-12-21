@@ -1,0 +1,150 @@
+{
+  "target": "qwen3_5_4b / rtx5090 / batch 1",
+  "selected": "heads-4-lag-2",
+  "scope": "fixed-position GPU decode: embedding gather, counters, complete VM; tracing off",
+  "timing": "Each pair lists the forward and reverse independent process medians in microseconds. Each process takes the median of six round medians with 15 samples per round and eight warmups.",
+  "context_weights": "equal",
+  "latency_ratio": 0.7976475488571403,
+  "paired": [
+    {
+      "context": 16,
+      "start": [
+        6979.568004608154,
+        6983.4558963775635
+      ],
+      "heads-4-lag-2": [
+        5812.76798248291,
+        5812.720060348511
+      ],
+      "reduction": 0.16740899927767638,
+      "mbu": 0.807388236200682
+    },
+    {
+      "context": 128,
+      "start": [
+        6992.319822311401,
+        6992.89608001709
+      ],
+      "heads-4-lag-2": [
+        5815.808057785034,
+        5815.296173095703
+      ],
+      "reduction": 0.16832858984006116,
+      "mbu": 0.8073505419176563
+    },
+    {
+      "context": 1024,
+      "start": [
+        7145.471811294556,
+        7146.495819091797
+      ],
+      "heads-4-lag-2": [
+        5835.775852203369,
+        5833.727836608887
+      ],
+      "reduction": 0.18349215513184058,
+      "mbu": 0.8075019150119209
+    },
+    {
+      "context": 8192,
+      "start": [
+        8374.272346496582,
+        8373.504161834717
+      ],
+      "heads-4-lag-2": [
+        5995.536088943481,
+        5995.520114898682
+      ],
+      "reduction": 0.2840210043478233,
+      "mbu": 0.8077095229216024
+    }
+  ],
+  "max_control_drift": 0.0012237569772268753,
+  "final_context_profiles": {
+    "128": {
+      "start": {
+        "dram_total_bytes": 8832952832.0,
+        "dram_GB_s": 1266.7727214318495,
+        "dram_fraction_of_device_bandwidth": 0.7069044204418803,
+        "duration_us": 6972.8,
+        "sm_model_idle_fraction": 0.20969737485869527,
+        "model_makespan_us": 6479.161428571422,
+        "smsp__warps_eligible.avg.per_cycle_active": 0.2,
+        "smsp__issue_active.avg.pct_of_peak_sustained_active": 10.79,
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 10329312.0,
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 7.9,
+        "lts__t_sector_hit_rate.pct": 11.1
+      },
+      "best": {
+        "dram_total_bytes": 8590562816.0,
+        "dram_GB_s": 1478.9773130447238,
+        "dram_fraction_of_device_bandwidth": 0.8253221612972789,
+        "duration_us": 5808.448,
+        "sm_model_idle_fraction": 0.08603446084001425,
+        "model_makespan_us": 5450.078571428557,
+        "smsp__warps_eligible.avg.per_cycle_active": 0.24,
+        "smsp__issue_active.avg.pct_of_peak_sustained_active": 11.79,
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 983040.0,
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 7.75,
+        "lts__t_sector_hit_rate.pct": 6.73
+      }
+    },
+    "8192": {
+      "start": {
+        "dram_total_bytes": 9098022912.0,
+        "dram_GB_s": 1089.9407173416341,
+        "dram_fraction_of_device_bandwidth": 0.6082258467308226,
+        "duration_us": 8347.264000000001,
+        "sm_model_idle_fraction": 0.34526076074058804,
+        "model_makespan_us": 8045.881428571427,
+        "smsp__warps_eligible.avg.per_cycle_active": 0.18,
+        "smsp__issue_active.avg.pct_of_peak_sustained_active": 9.77,
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 10329312.0,
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 7.29,
+        "lts__t_sector_hit_rate.pct": 11.16
+      },
+      "best": {
+        "dram_total_bytes": 8855106048.0,
+        "dram_GB_s": 1478.7849172758754,
+        "dram_fraction_of_device_bandwidth": 0.825214797586984,
+        "duration_us": 5988.0960000000005,
+        "sm_model_idle_fraction": 0.09161991355069914,
+        "model_makespan_us": 5645.9185714285595,
+        "smsp__warps_eligible.avg.per_cycle_active": 0.25,
+        "smsp__issue_active.avg.pct_of_peak_sustained_active": 12.4,
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 983040.0,
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 7.86,
+        "lts__t_sector_hit_rate.pct": 6.61
+      }
+    }
+  },
+  "continuous": {
+    "16": {
+      "steps": 8,
+      "strict_top1": 7,
+      "reference_maximum": 8,
+      "min_cosine": 0.9994468807367962,
+      "max_abs": 0.38570892810821533,
+      "max_rmse": 0.08396177580985821
+    },
+    "8192": {
+      "steps": 8,
+      "strict_top1": 8,
+      "reference_maximum": 8,
+      "min_cosine": 0.9999150226119833,
+      "max_abs": 0.2668123245239258,
+      "max_rmse": 0.070520910585222
+    }
+  },
+  "sources": [
+    "searchwork/runs/final/forward.json",
+    "searchwork/runs/final/reverse.json",
+    "searchwork/runs/final/forward-window.json",
+    "searchwork/runs/final/reverse-window.json",
+    "searchwork/runs/final/selection.json",
+    "searchwork/runs/final/ctx128/diagnosis.json",
+    "searchwork/runs/final/ctx8192/diagnosis.json",
+    "searchwork/runs/final/role-summary.json",
+    "searchwork/runs/final/replay/results.json"
+  ]
+}

@@ -1,0 +1,31 @@
+model: qwen3_8b
+hardware: rtx5090
+batch: 8
+variant: dense_bf16_projection_signals
+contexts: [16, 128, 1024, 8192]
+precision: bf16
+max_seq: 8208
+workers: 170
+runtime:
+  consumer_warps: 16
+  management_warps: 4
+  instruction_slots: 2
+  page_bytes: 8192
+  num_pages: 11
+accounting:
+  weight_bytes: 15136194560
+  kv_bytes_per_token: 147456
+  embedding_bytes_per_request: 8192
+  bandwidth_gbps: 1792.0
+numerical:
+  cosine_min: 0.98
+  require_top1: true
+weight_placement: device
+prefill_chunk: 512
+benchmark:
+  sglang: >-
+    --max-model-len 8224 --rounds 3 --reps 21 --backend triton --torch-compile --mem-fraction-static
+    0.96 --serial-prefill
+  vllm: >-
+    --max-model-len 8224 --rounds 3 --reps 21 --attention-backend TRITON_ATTN --compile-mode 3
+    --gpu-memory-utilization 0.35 --prefill-token-budget 1024 --kv-cache-bytes 9739173888

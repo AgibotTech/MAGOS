@@ -1,0 +1,997 @@
+{
+  "model": "qwen3_8_27b",
+  "hardware": "h100",
+  "batch": 16,
+  "engine": "mpk",
+  "configuration": {
+    "engine": "mpk",
+    "version": "0.2.4",
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "cuda": "12.9",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "hardware": "h100",
+    "bandwidth_gbps": 3352.3,
+    "arguments": {
+      "model": "Qwen/Qwen3.8-27B",
+      "output": "build/mpk/measure-z5rbehF6/b16",
+      "batches": [
+        16
+      ],
+      "contexts": [16, 128, 1024, 8192],
+      "rounds": 2,
+      "reps": 9,
+      "warmup": 3
+    },
+    "text_dimensions": {
+      "hidden": 5120,
+      "inter": 17408,
+      "layers": 64,
+      "heads": 24,
+      "kv_heads": 4,
+      "head_dim": 256,
+      "vocab": 248320,
+      "eps": 1e-06,
+      "layer_types": [
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention"
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000.0,
+      "linear_key_heads": 16,
+      "linear_value_heads": 48,
+      "linear_key_head_dim": 128,
+      "linear_value_head_dim": 128,
+      "conv_kernel": 4
+    },
+    "checkpoint": "Qwen/Qwen3.8-27B",
+    "model_type": "qwen3_5",
+    "weights_dtype": "bfloat16",
+    "kv_dtype": "bfloat16",
+    "recurrent_dtype": "float32",
+    "tp": 1,
+    "quantization": null,
+    "tracing": false,
+    "implementation": "Mirage Persistent Kernel",
+    "source_revision": "345e41322610ae6cf46801b379adcef9270e288c",
+    "workers": 128,
+    "schedulers": 16,
+    "page_tokens": 64,
+    "mode": "online_notoken",
+    "actual_precision_flags": {
+      "float32_matmul_precision": "high",
+      "allow_tf32": true,
+      "allow_bf16_reduced_precision_reduction": true
+    }
+  },
+  "results": [
+    {
+      "batch": 16,
+      "context": 16,
+      "gpu_decode_us": 27360.32009124756,
+      "round_medians_us": [
+        27396.991729736328,
+        27323.64845275879
+      ],
+      "logical_bytes": 51260850176,
+      "mbu": 0.5588840993644211,
+      "numerical_pass": true,
+      "numerics": {
+        "cosine": 0.9998452278020097,
+        "max_abs": 0.28125,
+        "max_rel": 13829.64935064935,
+        "rmse": 0.049280394490242026,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9999784857266687,
+            "max_abs": 0.125,
+            "max_rel": 943.9640287769785,
+            "rmse": 0.017840012092490875,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999713861618167,
+            "max_abs": 0.125,
+            "max_rel": 1997.0487804878048,
+            "rmse": 0.033358436209152395,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999911543070327,
+            "max_abs": 0.078125,
+            "max_rel": 329.42105263157896,
+            "rmse": 0.018223023417303794,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999788462028014,
+            "max_abs": 0.15625,
+            "max_rel": 2725.5542168674697,
+            "rmse": 0.032896819439769236,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999108909794792,
+            "max_abs": 0.21875,
+            "max_rel": 1689.5106382978724,
+            "rmse": 0.049280394490242026,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999988651561453,
+            "max_abs": 0.09375,
+            "max_rel": 164.7704918032787,
+            "rmse": 0.019939481667971184,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999983814826371,
+            "max_abs": 0.09375,
+            "max_rel": 1190.7241379310344,
+            "rmse": 0.017915388544164502,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999976147007909,
+            "max_abs": 0.125,
+            "max_rel": 1620.3333333333333,
+            "rmse": 0.026980387745492437,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999707766201363,
+            "max_abs": 0.125,
+            "max_rel": 5194.896907216495,
+            "rmse": 0.020492453146591365,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999663601150085,
+            "max_abs": 0.125,
+            "max_rel": 13829.64935064935,
+            "rmse": 0.020308449784766792,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999660644209122,
+            "max_abs": 0.125,
+            "max_rel": 257.0,
+            "rmse": 0.02716405076936733,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999436612684941,
+            "max_abs": 0.125,
+            "max_rel": 2286.89898989899,
+            "rmse": 0.022575967357860424,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998452278020097,
+            "max_abs": 0.28125,
+            "max_rel": 1041.0,
+            "rmse": 0.04888752914434408,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999697626986279,
+            "max_abs": 0.15625,
+            "max_rel": 679.3184713375796,
+            "rmse": 0.02974828719230728,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999405593406062,
+            "max_abs": 0.1875,
+            "max_rel": 406.35766423357666,
+            "rmse": 0.03530163266867022,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999765201177309,
+            "max_abs": 0.1328125,
+            "max_rel": 4521.77037037037,
+            "rmse": 0.03331696098134309,
+            "finite": true,
+            "top1_match": true
+          }
+        ]
+      },
+      "replay_exact": true,
+      "ttft_us": null,
+      "tpot_us": null,
+      "comparison": {
+        "magos": {
+          "gpu_decode_us": 19478.04832458496,
+          "mbu": 0.7850503088247673,
+          "throughput_ratio_mpk_over_engine": 0.7119086421366795
+        },
+        "vllm": {
+          "gpu_decode_us": 20599.295616149902,
+          "mbu": 0.7423189674762853,
+          "throughput_ratio_mpk_over_engine": 0.7528894233492365
+        },
+        "sglang": {
+          "gpu_decode_us": 20929.216384887695,
+          "mbu": 0.7306173136783314,
+          "throughput_ratio_mpk_over_engine": 0.7649477899047993
+        }
+      },
+      "samples_us": [
+        [27475.51918029785, 27365.856170654297, 27439.51988220215, 27404.35218811035, 27396.991729736328, 27319.99969482422, 27411.64779663086, 27380.287170410156, 27212.8963470459],
+        [27315.040588378906, 27509.952545166016, 27398.303985595703, 27448.768615722656, 27324.031829833984, 27260.032653808594, 27303.647994995117, 27237.472534179688, 27323.64845275879]
+      ],
+      "state_replay_exact": true
+    },
+    {
+      "batch": 16,
+      "context": 128,
+      "gpu_decode_us": 27433.743476867676,
+      "round_medians_us": [
+        27403.45573425293,
+        27464.031219482422
+      ],
+      "logical_bytes": 51378290688,
+      "mbu": 0.558665305094596,
+      "numerical_pass": false,
+      "numerics": {
+        "cosine": 0.9808688658585553,
+        "max_abs": 5.10546875,
+        "max_rel": 42097.11678832117,
+        "rmse": 0.9676172375487017,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9997581481922221,
+            "max_abs": 0.4375,
+            "max_rel": 10255.73381294964,
+            "rmse": 0.07442093614398992,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9991110957354317,
+            "max_abs": 0.5625,
+            "max_rel": 39480.51807228916,
+            "rmse": 0.12832075341279317,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999335068113904,
+            "max_abs": 0.171875,
+            "max_rel": 2487.27947473526,
+            "rmse": 0.028749050308416603,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999672829144755,
+            "max_abs": 0.75,
+            "max_rel": 4035.204379562044,
+            "rmse": 0.08112150833085985,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998347146616293,
+            "max_abs": 0.375,
+            "max_rel": 616.2710280373832,
+            "rmse": 0.07013650139775665,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9969030106249436,
+            "max_abs": 1.859375,
+            "max_rel": 3864.70281124498,
+            "rmse": 0.3821894904571714,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999072517465225,
+            "max_abs": 0.4375,
+            "max_rel": 526.7538461538461,
+            "rmse": 0.059532770845757726,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999895280986058,
+            "max_abs": 0.3515625,
+            "max_rel": 4135.756218905472,
+            "rmse": 0.05753999388289574,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9991427830035616,
+            "max_abs": 0.96875,
+            "max_rel": 1617.842105263158,
+            "rmse": 0.19592657623244703,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9808688658585553,
+            "max_abs": 5.10546875,
+            "max_rel": 42097.11678832117,
+            "rmse": 0.9676172375487017,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998853599345838,
+            "max_abs": 0.625,
+            "max_rel": 1007.0829015544041,
+            "rmse": 0.07320041082223402,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9990663788186166,
+            "max_abs": 1.28125,
+            "max_rel": 8012.294117647059,
+            "rmse": 0.19523786448774744,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999207873046372,
+            "max_abs": 0.3447265625,
+            "max_rel": 902.9076923076923,
+            "rmse": 0.06835162499561621,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999605638594259,
+            "max_abs": 0.1875,
+            "max_rel": 624.304347826087,
+            "rmse": 0.03914968928876754,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998390763979048,
+            "max_abs": 0.3125,
+            "max_rel": 4896.862433862434,
+            "rmse": 0.03825174363563796,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9954847290127602,
+            "max_abs": 1.078125,
+            "max_rel": 13589.625592417062,
+            "rmse": 0.22339817467393794,
+            "finite": true,
+            "top1_match": true
+          }
+        ]
+      },
+      "replay_exact": true,
+      "ttft_us": null,
+      "tpot_us": null,
+      "comparison": {
+        "magos": {
+          "gpu_decode_us": 19493.120193481445,
+          "mbu": 0.7862405052279068,
+          "throughput_ratio_mpk_over_engine": 0.7105526888781395
+        },
+        "vllm": {
+          "gpu_decode_us": 20630.224227905273,
+          "mbu": 0.7429042214994551,
+          "throughput_ratio_mpk_over_engine": 0.7520017909805428
+        },
+        "sglang": {
+          "gpu_decode_us": 20986.6886138916,
+          "mbu": 0.7302857993159686,
+          "throughput_ratio_mpk_over_engine": 0.764995438248802
+        }
+      },
+      "samples_us": [
+        [27593.631744384766, 27495.935440063477, 35518.65768432617, 27420.671463012695, 27403.45573425293, 27289.215087890625, 27325.504302978516, 27379.26483154297, 27333.951950073242],
+        [27338.176727294922, 27441.44058227539, 27677.05535888672, 27509.567260742188, 27464.031219482422, 27492.063522338867, 27281.280517578125, 28752.384185791016, 27381.759643554688]
+      ],
+      "state_replay_exact": true
+    },
+    {
+      "batch": 16,
+      "context": 1024,
+      "gpu_decode_us": 28956.512451171875,
+      "round_medians_us": [
+        28953.184127807617,
+        28959.840774536133
+      ],
+      "logical_bytes": 52317814784,
+      "mbu": 0.5389648781317776,
+      "numerical_pass": false,
+      "numerics": {
+        "cosine": 0.9501683083728139,
+        "max_abs": 8.953125,
+        "max_rel": 128970.24064171124,
+        "rmse": 1.6242169746951285,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9986769972019037,
+            "max_abs": 1.125,
+            "max_rel": 15246.883211678833,
+            "rmse": 0.2509939941063603,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998921804078074,
+            "max_abs": 0.484375,
+            "max_rel": 1082.9622641509434,
+            "rmse": 0.062051379127931156,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998134104661298,
+            "max_abs": 0.59375,
+            "max_rel": 510.9186991869919,
+            "rmse": 0.09805479352420815,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9974676577974102,
+            "max_abs": 1.7783203125,
+            "max_rel": 88287.83937823834,
+            "rmse": 0.32737373441163103,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9996072093955931,
+            "max_abs": 0.375,
+            "max_rel": 16661.134831460673,
+            "rmse": 0.07522159053561857,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999433743410963,
+            "max_abs": 0.484375,
+            "max_rel": 6572.827160493827,
+            "rmse": 0.05040475995417529,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9996888180078308,
+            "max_abs": 0.46875,
+            "max_rel": 7960.70281124498,
+            "rmse": 0.050789111544554184,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9501683083728139,
+            "max_abs": 8.953125,
+            "max_rel": 128970.24064171124,
+            "rmse": 1.6242169746951285,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9981749209856051,
+            "max_abs": 1.6953125,
+            "max_rel": 3277.8,
+            "rmse": 0.28519579888418317,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9920908567397206,
+            "max_abs": 4.572265625,
+            "max_rel": 28223.15028901734,
+            "rmse": 0.5517935902366575,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999938702066605,
+            "max_abs": 0.25,
+            "max_rel": 6977.7032967032965,
+            "rmse": 0.055973621198726425,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9773933533191124,
+            "max_abs": 6.21875,
+            "max_rel": 33495.177777777775,
+            "rmse": 0.9519612653098728,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998093672799263,
+            "max_abs": 0.421875,
+            "max_rel": 2933.3636363636365,
+            "rmse": 0.07580008987205664,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998055547688189,
+            "max_abs": 0.63671875,
+            "max_rel": 960.4621848739496,
+            "rmse": 0.09715052615986816,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9966017649852136,
+            "max_abs": 2.78125,
+            "max_rel": 2647.5413533834585,
+            "rmse": 0.3524250040918632,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9867333984958664,
+            "max_abs": 5.564453125,
+            "max_rel": 36194.615062761506,
+            "rmse": 0.8178265256847127,
+            "finite": true,
+            "top1_match": true
+          }
+        ]
+      },
+      "replay_exact": true,
+      "ttft_us": null,
+      "tpot_us": null,
+      "comparison": {
+        "magos": {
+          "gpu_decode_us": 19832.927703857422,
+          "mbu": 0.786900624930516,
+          "throughput_ratio_mpk_over_engine": 0.6849211464018962
+        },
+        "vllm": {
+          "gpu_decode_us": 20991.24813079834,
+          "mbu": 0.743478572932938,
+          "throughput_ratio_mpk_over_engine": 0.724923216019021
+        },
+        "sglang": {
+          "gpu_decode_us": 21307.64865875244,
+          "mbu": 0.7324385460972263,
+          "throughput_ratio_mpk_over_engine": 0.7358499644832096
+        }
+      },
+      "samples_us": [
+        [29129.695892333984, 28999.263763427734, 29453.311920166016, 28855.00717163086, 28936.031341552734, 29200.992584228516, 28892.54379272461, 28953.184127807617, 28833.311080932617],
+        [28959.840774536133, 28842.304229736328, 29149.375915527344, 29078.01628112793, 28988.096237182617, 29000.064849853516, 28853.21617126465, 28856.28890991211, 28957.47184753418]
+      ],
+      "state_replay_exact": true
+    },
+    {
+      "batch": 16,
+      "context": 8192,
+      "gpu_decode_us": 40839.8551940918,
+      "round_medians_us": [
+        40875.58364868164,
+        40804.12673950195
+      ],
+      "logical_bytes": 59834007552,
+      "mbu": 0.4370398327650575,
+      "numerical_pass": false,
+      "numerics": {
+        "cosine": 0.9986403855098137,
+        "max_abs": 1.41796875,
+        "max_rel": 14966.471861471862,
+        "rmse": 0.27756013007984576,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9987645483325305,
+            "max_abs": 1.1875,
+            "max_rel": 12715.666666666666,
+            "rmse": 0.27756013007984576,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9986403855098137,
+            "max_abs": 1.41796875,
+            "max_rel": 2191.225352112676,
+            "rmse": 0.2507338030851691,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998956913455361,
+            "max_abs": 0.22265625,
+            "max_rel": 1284.8208955223881,
+            "rmse": 0.05214398211643054,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9987404530179373,
+            "max_abs": 0.8125,
+            "max_rel": 3441.64,
+            "rmse": 0.18966010430926303,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998468674825667,
+            "max_abs": 0.4375,
+            "max_rel": 12378.04347826087,
+            "rmse": 0.06821179986811311,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999884597953493,
+            "max_abs": 0.40625,
+            "max_rel": 566.2850678733032,
+            "rmse": 0.07810110777188271,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999787526877225,
+            "max_abs": 0.25,
+            "max_rel": 466.26141078838174,
+            "rmse": 0.03183497014801137,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999910188064274,
+            "max_abs": 0.625,
+            "max_rel": 1660.5849056603774,
+            "rmse": 0.06553070260843019,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999133281699449,
+            "max_abs": 0.365234375,
+            "max_rel": 829.5253456221199,
+            "rmse": 0.06707520779265466,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999633638752898,
+            "max_abs": 0.390625,
+            "max_rel": 527.6054054054053,
+            "rmse": 0.044908705568604525,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999563525895196,
+            "max_abs": 0.25,
+            "max_rel": 13614.75845410628,
+            "rmse": 0.0460372953698609,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999244174668412,
+            "max_abs": 1.125,
+            "max_rel": 14966.471861471862,
+            "rmse": 0.20504115640924173,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9994947741693306,
+            "max_abs": 0.96875,
+            "max_rel": 881.5095541401274,
+            "rmse": 0.1702859227185959,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9998518164559016,
+            "max_abs": 0.40625,
+            "max_rel": 1486.3626373626373,
+            "rmse": 0.07504480660122737,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999774296713418,
+            "max_abs": 0.4765625,
+            "max_rel": 1415.095238095238,
+            "rmse": 0.06744664788215714,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.999300769057305,
+            "max_abs": 0.65625,
+            "max_rel": 11499.925490196078,
+            "rmse": 0.11370865194847216,
+            "finite": true,
+            "top1_match": true
+          }
+        ]
+      },
+      "replay_exact": true,
+      "ttft_us": null,
+      "tpot_us": null,
+      "comparison": {
+        "magos": {
+          "gpu_decode_us": 22169.727325439453,
+          "mbu": 0.805090798915419,
+          "throughput_ratio_mpk_over_engine": 0.5428453950210552
+        },
+        "vllm": {
+          "gpu_decode_us": 23406.415939331055,
+          "mbu": 0.762553461001392,
+          "throughput_ratio_mpk_over_engine": 0.5731268102712863
+        },
+        "sglang": {
+          "gpu_decode_us": 23660.719871520996,
+          "mbu": 0.7543575842617704,
+          "throughput_ratio_mpk_over_engine": 0.5793536671242638
+        }
+      },
+      "samples_us": [
+        [41083.39309692383, 40974.59030151367, 40960.289001464844, 40655.80749511719, 40977.72979736328, 40875.58364868164, 40819.969177246094, 40872.161865234375, 40723.51837158203],
+        [41017.85659790039, 41187.55340576172, 41025.665283203125, 40650.081634521484, 40804.12673950195, 40995.582580566406, 40705.47103881836, 40691.646575927734, 40665.72952270508]
+      ],
+      "state_replay_exact": true
+    }
+  ],
+  "compiled_graph": {
+    "status": "compiled",
+    "bindings": "shape_only",
+    "architecture": "sm_90a",
+    "batch": 16,
+    "layers": 64,
+    "max_seq_length": 8256,
+    "tasks": 153035,
+    "workers": 128,
+    "schedulers": 16
+  },
+  "layer_check_scope": "Checkpoint layers 0 (GDN) and 3 (GQA), both dense MLPs, final norm and full LM head. HF reference uses the same two layers.",
+  "layer_checks": [
+    {
+      "batch": 16,
+      "context": 16,
+      "layers": [
+        0,
+        3
+      ],
+      "requests": 16,
+      "vocab": 248320,
+      "workers": 64,
+      "schedulers": 8,
+      "replay_exact": true,
+      "numerics": {
+        "cosine": 0.9999978956344944,
+        "max_abs": 0.125,
+        "max_rel": 135.0,
+        "rmse": 0.0069707035178887536,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9999986877968907,
+            "max_abs": 0.0625,
+            "max_rel": 13.552036199095022,
+            "rmse": 0.0054280018584095275,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999987396094001,
+            "max_abs": 0.0625,
+            "max_rel": 18.376344086021504,
+            "rmse": 0.005545920058812692,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999990821408588,
+            "max_abs": 0.0625,
+            "max_rel": 48.62566844919786,
+            "rmse": 0.004549727705011171,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999985289564594,
+            "max_abs": 0.0625,
+            "max_rel": 10.525773195876289,
+            "rmse": 0.005692760643664063,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999988920124961,
+            "max_abs": 0.0625,
+            "max_rel": 18.209302325581394,
+            "rmse": 0.004902875962233095,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999993745246102,
+            "max_abs": 0.0625,
+            "max_rel": 6.454545454545454,
+            "rmse": 0.003764498780773414,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999984439081367,
+            "max_abs": 0.0625,
+            "max_rel": 135.0,
+            "rmse": 0.005857623438322612,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999990408008308,
+            "max_abs": 0.0625,
+            "max_rel": 27.89142857142857,
+            "rmse": 0.004563118327866376,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999978956344944,
+            "max_abs": 0.0625,
+            "max_rel": 76.87412587412588,
+            "rmse": 0.0069707035178887536,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999986079731161,
+            "max_abs": 0.0625,
+            "max_rel": 10.447698744769875,
+            "rmse": 0.005825962744014284,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999982559889778,
+            "max_abs": 0.0625,
+            "max_rel": 88.37391304347825,
+            "rmse": 0.006467977686037028,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999990638401163,
+            "max_abs": 0.0625,
+            "max_rel": 62.098591549295776,
+            "rmse": 0.004664751330514609,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999989659893187,
+            "max_abs": 0.0625,
+            "max_rel": 6.6,
+            "rmse": 0.0048986803358353976,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999991732674545,
+            "max_abs": 0.125,
+            "max_rel": 7.163265306122449,
+            "rmse": 0.0042912731074185645,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999983580621279,
+            "max_abs": 0.0625,
+            "max_rel": 25.53886010362694,
+            "rmse": 0.006195855186820839,
+            "finite": true,
+            "top1_match": true
+          },
+          {
+            "cosine": 0.9999988961251186,
+            "max_abs": 0.0625,
+            "max_rel": 5.964705882352941,
+            "rmse": 0.004981126755566592,
+            "finite": true,
+            "top1_match": true
+          }
+        ]
+      }
+    }
+  ],
+  "measured_at": "2026-11-28T23:57:41+08:00",
+  "status": "measured"
+}

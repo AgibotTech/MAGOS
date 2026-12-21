@@ -1,0 +1,52 @@
+# Benchmark launch profiles and command templates.
+[launch.h100]
+megakernel = "hybrid"
+mpk = "hybrid_mpk"
+external = "hybrid_external"
+env = { MK_HARDWARE = "h100", CUTE_DSL_ARCH = "sm_90a", OMP_NUM_THREADS = "4", PYTHONNOUSERSITE = "1", TOKENIZERS_PARALLELISM = "false", TORCHINDUCTOR_COMPILE_THREADS = "4", MAX_JOBS = "4" }
+
+[launch.rtx4090d]
+megakernel = "batch"
+mpk = "mpk"
+external = "external"
+native_env = { PYTORCH_ALLOC_CONF = "expandable_segments:True", CUBLAS_WORKSPACE_CONFIG = ":4096:1" }
+toolkit = ["mpk"]
+
+[launch.rtx5090]
+megakernel = "fixed"
+mpk = "mpk"
+external = "external_with_inputs"
+env = { OMP_NUM_THREADS = "8" }
+native_env = { PYTORCH_CUDA_ALLOC_CONF = "expandable_segments:True" }
+
+[commands.fixed]
+args = "--asset {asset} --output {output} {optional_model}"
+
+[commands.batch]
+args = "--asset {asset} --output {output} {optional_contexts} {optional_model}"
+
+[commands.mpk]
+module = "megakernel_models.baselines.mpk"
+batch = 8
+args = "--asset {asset} --output {output} {optional_contexts} {optional_model}"
+
+[commands.external]
+args = "--asset {asset} --contexts {contexts} --output {output} {optional_model}"
+
+[commands.external_with_inputs]
+args = "--model {model} --batch {batch} --contexts {contexts} --input-tokens {asset}/baselines/inputs.json --output {output}"
+
+[commands.latency]
+module = "{package}.benchmark"
+args = "--backend {engine} --asset {asset} --model {model} {context} --output {output}"
+
+[commands.hybrid]
+module = "{package}.benchmark"
+args = "--model {model} --asset {asset} --out {output} --rounds 5 --repeats 31 --warmup {warmup}"
+
+[commands.hybrid_mpk]
+module = "{package}.baselines.mpk.benchmark"
+args = "--model {model} --output {output} --batches {batch}"
+
+[commands.hybrid_external]
+args = "--model {model} --output {output} --batches {batch}"

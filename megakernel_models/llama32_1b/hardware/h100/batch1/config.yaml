@@ -1,0 +1,48 @@
+model: llama32_1b
+hardware: h100
+batch: 1
+baseline: hazy
+benchmark:
+  runner: latency
+  engines: [megakernel, hazy, hazy-port]
+  environments: {hazy: hazy, hazy-port: hazy}
+contexts: [16, 128, 1024, 8192]
+precision: bf16
+max_seq: 16384
+workers: 132
+runtime:
+  consumer_warps: 8
+  management_warps: 4
+  instruction_slots: 2
+  page_bytes: 65536
+  num_pages: 3
+  scratch_bytes: 12288
+  matvec_stages: 3
+  down_l2_prefetch_banks:
+  - 2
+  - 3
+  down_l2_prefetch_bytes_per_task: 65536
+  residual_dtype: float32
+  matvec_output_rows: 16
+  attention_tile_tokens: 16
+accounting:
+  weight_bytes: 2471493632
+  kv_bytes_per_token: 32768
+  embedding_bytes_per_request: 4096
+numerical:
+  cosine_min: 0.999
+schedule:
+  method: head-heavy
+  instruction_words: 32
+  attention_partitions: 12
+  down_bank_order:
+  - 1
+  - 0
+  - 3
+  - 2
+task_partition:
+  query_m16_per_task: 2
+  kv_m16_per_task: 1
+  output_tasks_per_layer: 96
+  upgate_tasks_per_layer: 128
+  down_tasks_per_k_bank: 32

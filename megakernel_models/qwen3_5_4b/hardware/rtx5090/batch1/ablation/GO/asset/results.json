@@ -1,0 +1,731 @@
+{
+  "model": "qwen3_5_4b",
+  "hardware": "rtx5090",
+  "batch": 1,
+  "measurement_date": "2026-11-24T20:34:27.250306+08:00",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "cuda": "12.9",
+  "transformers": "5.19.0",
+  "cutlass_dsl": "4.6.2",
+  "checkpoint": "Qwen/Qwen3.5-4B",
+  "inputs": "baselines/inputs.json",
+  "hf_reference": "baselines/hf_reference.pt.gz",
+  "plan": "plan.json",
+  "scope": "fixed-position GPU decode: embedding gather, counters, complete VM; tracing off",
+  "excludes": [
+    "HF prefill",
+    "hybrid state restoration",
+    "sampling",
+    "CPU scheduling"
+  ],
+  "statistic": "median of three round medians; 11 samples per round; 5 warmups",
+  "generation_ttft_us": null,
+  "generation_tpot_us": null,
+  "results": [
+    {
+      "context": 16,
+      "gpu_decode_us": 5575.679779052734,
+      "samples_us": [
+        [
+          5586.495876312256,
+          5575.104236602783,
+          5586.400032043457,
+          5573.056221008301,
+          5566.9121742248535,
+          5578.752040863037,
+          5581.823825836182,
+          5582.816123962402,
+          5575.679779052734,
+          5567.488193511963,
+          5572.60799407959
+        ],
+        [
+          5587.520122528076,
+          5590.496063232422,
+          5575.808048248291,
+          5572.159767150879,
+          5581.920146942139,
+          5577.727794647217,
+          5578.752040863037,
+          5577.727794647217,
+          5577.727794647217,
+          5578.752040863037,
+          5587.967872619629
+        ],
+        [
+          5574.656009674072,
+          5577.856063842773,
+          5579.19979095459,
+          5575.104236602783,
+          5572.0319747924805,
+          5573.631763458252,
+          5580.832004547119,
+          5581.823825836182,
+          5579.775810241699,
+          5568.511962890625,
+          5575.679779052734
+        ]
+      ],
+      "logical_bytes": 8410108928,
+      "mbu": 0.8417164056818327,
+      "numerics": {
+        "cosine": 0.9999443360613998,
+        "max_abs": 0.10798072814941406,
+        "rmse": 0.0231853591564856,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9999443360613998,
+            "max_abs": 0.10798072814941406,
+            "rmse": 0.0231853591564856,
+            "finite": true,
+            "top1_match": true
+          }
+        ],
+        "reference_maximum_match": true
+      },
+      "numerical_pass": true,
+      "restored_replay_exact": true,
+      "historical_kv_unchanged": true
+    },
+    {
+      "context": 128,
+      "gpu_decode_us": 5583.903789520264,
+      "samples_us": [
+        [
+          5579.3280601501465,
+          5582.943916320801,
+          5577.983856201172,
+          5603.8079261779785,
+          5587.039947509766,
+          5579.775810241699,
+          5590.015888214111,
+          5588.992118835449,
+          5587.967872619629,
+          5577.727794647217,
+          5588.992118835449
+        ],
+        [
+          5587.296009063721,
+          5585.951805114746,
+          5581.696033477783,
+          5579.232215881348,
+          5588.41609954834,
+          5587.967872619629,
+          5580.832004547119,
+          5581.823825836182,
+          5585.9198570251465,
+          5580.8000564575195,
+          5583.871841430664
+        ],
+        [
+          5576.704025268555,
+          5589.9200439453125,
+          5583.360195159912,
+          5589.087963104248,
+          5588.128089904785,
+          5577.727794647217,
+          5588.992118835449,
+          5583.903789520264,
+          5583.871841430664,
+          5580.8000564575195,
+          5590.015888214111
+        ]
+      ],
+      "logical_bytes": 8413778944,
+      "mbu": 0.8408434886841999,
+      "numerics": {
+        "cosine": 0.9999440554878851,
+        "max_abs": 0.08204793930053711,
+        "rmse": 0.019602679436241877,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9999440554878851,
+            "max_abs": 0.08204793930053711,
+            "rmse": 0.019602679436241877,
+            "finite": true,
+            "top1_match": true
+          }
+        ],
+        "reference_maximum_match": true
+      },
+      "numerical_pass": true,
+      "restored_replay_exact": true,
+      "historical_kv_unchanged": true
+    },
+    {
+      "context": 1024,
+      "gpu_decode_us": 5616.543769836426,
+      "samples_us": [
+        [
+          5612.415790557861,
+          5613.503932952881,
+          5623.231887817383,
+          5608.928203582764,
+          5617.568016052246,
+          5610.496044158936,
+          5614.6240234375,
+          5620.736122131348,
+          5621.75989151001,
+          5606.400012969971,
+          5624.8321533203125
+        ],
+        [
+          5628.416061401367,
+          5612.480163574219,
+          5620.863914489746,
+          5619.808197021484,
+          5614.6559715271,
+          5616.608142852783,
+          5615.583896636963,
+          5616.640090942383,
+          5616.640090942383,
+          5617.631912231445,
+          5611.487865447998
+        ],
+        [
+          5628.928184509277,
+          5618.879795074463,
+          5607.903957366943,
+          5611.487865447998,
+          5616.543769836426,
+          5616.640090942383,
+          5619.711875915527,
+          5612.576007843018,
+          5612.544059753418,
+          5617.663860321045,
+          5612.544059753418
+        ]
+      ],
+      "logical_bytes": 8443139072,
+      "mbu": 0.8388741076247966,
+      "numerics": {
+        "cosine": 0.9999804902947338,
+        "max_abs": 0.10504293441772461,
+        "rmse": 0.021277513491828454,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9999804902947338,
+            "max_abs": 0.10504293441772461,
+            "rmse": 0.021277513491828454,
+            "finite": true,
+            "top1_match": true
+          }
+        ],
+        "reference_maximum_match": true
+      },
+      "numerical_pass": true,
+      "restored_replay_exact": true,
+      "historical_kv_unchanged": true
+    },
+    {
+      "context": 8192,
+      "gpu_decode_us": 5830.656051635742,
+      "samples_us": [
+        [
+          5838.2720947265625,
+          5832.128047943115,
+          5840.384006500244,
+          5828.03201675415,
+          5837.247848510742,
+          5835.807800292969,
+          5835.775852203369,
+          5823.488235473633,
+          5831.679821014404,
+          5832.704067230225,
+          5825.503826141357
+        ],
+        [
+          5838.784217834473,
+          5834.208011627197,
+          5827.136039733887,
+          5837.376117706299,
+          5832.799911499023,
+          5831.647872924805,
+          5827.583789825439,
+          5829.631805419922,
+          5823.520183563232,
+          5830.656051635742,
+          5825.535774230957
+        ],
+        [
+          5834.752082824707,
+          5822.624206542969,
+          5831.103801727295,
+          5829.0557861328125,
+          5829.12015914917,
+          5828.60803604126,
+          5837.823867797852,
+          5827.583789825439,
+          5827.583789825439,
+          5834.752082824707,
+          5839.871883392334
+        ]
+      ],
+      "logical_bytes": 8678020096,
+      "mbu": 0.8305489296523637,
+      "numerics": {
+        "cosine": 0.9999810637584351,
+        "max_abs": 0.09748077392578125,
+        "rmse": 0.018589233765901155,
+        "finite": true,
+        "top1_match": true,
+        "requests": [
+          {
+            "cosine": 0.9999810637584351,
+            "max_abs": 0.09748077392578125,
+            "rmse": 0.018589233765901155,
+            "finite": true,
+            "top1_match": true
+          }
+        ],
+        "reference_maximum_match": true
+      },
+      "numerical_pass": true,
+      "restored_replay_exact": true,
+      "historical_kv_unchanged": true
+    }
+  ],
+  "continuous_decode": [
+    {
+      "context": 16,
+      "initial_hf_state_syncs": 1,
+      "steps": [
+        {
+          "position": 16,
+          "input_token": 310,
+          "output_token": 2649,
+          "numerics": {
+            "cosine": 0.9999443360613998,
+            "max_abs": 0.10798072814941406,
+            "rmse": 0.0231853591564856,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999443360613998,
+                "max_abs": 0.10798072814941406,
+                "rmse": 0.0231853591564856,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 17,
+          "input_token": 2649,
+          "output_token": 264,
+          "numerics": {
+            "cosine": 0.9999458191955809,
+            "max_abs": 0.10325312614440918,
+            "rmse": 0.023853470866068986,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999458191955809,
+                "max_abs": 0.10325312614440918,
+                "rmse": 0.023853470866068986,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 18,
+          "input_token": 264,
+          "output_token": 3274,
+          "numerics": {
+            "cosine": 0.9999590385834989,
+            "max_abs": 0.09856760501861572,
+            "rmse": 0.021295979420121288,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999590385834989,
+                "max_abs": 0.09856760501861572,
+                "rmse": 0.021295979420121288,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 19,
+          "input_token": 3274,
+          "output_token": 13,
+          "numerics": {
+            "cosine": 0.9999369512329411,
+            "max_abs": 0.10952877998352051,
+            "rmse": 0.022671258541896423,
+            "finite": true,
+            "top1_match": false,
+            "requests": [
+              {
+                "cosine": 0.9999369512329411,
+                "max_abs": 0.10952877998352051,
+                "rmse": 0.022671258541896423,
+                "finite": true,
+                "top1_match": false
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 20,
+          "input_token": 13,
+          "output_token": 271,
+          "numerics": {
+            "cosine": 0.9999467036959528,
+            "max_abs": 0.10466957092285156,
+            "rmse": 0.020831244266974084,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999467036959528,
+                "max_abs": 0.10466957092285156,
+                "rmse": 0.020831244266974084,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 21,
+          "input_token": 271,
+          "output_token": 248068,
+          "numerics": {
+            "cosine": 0.9999512601846322,
+            "max_abs": 0.09898757934570312,
+            "rmse": 0.01950696390051278,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999512601846322,
+                "max_abs": 0.09898757934570312,
+                "rmse": 0.01950696390051278,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 22,
+          "input_token": 248068,
+          "output_token": 271,
+          "numerics": {
+            "cosine": 0.999889945982487,
+            "max_abs": 0.26019906997680664,
+            "rmse": 0.04577383514904396,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.999889945982487,
+                "max_abs": 0.26019906997680664,
+                "rmse": 0.04577383514904396,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 23,
+          "input_token": 271,
+          "output_token": 248069,
+          "numerics": {
+            "cosine": 0.9992721576004666,
+            "max_abs": 0.3605760335922241,
+            "rmse": 0.09955287993510466,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9992721576004666,
+                "max_abs": 0.3605760335922241,
+                "rmse": 0.09955287993510466,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        }
+      ],
+      "comparison": "independent caches on identical consumed tokens; no state resync",
+      "numerical_pass": true
+    },
+    {
+      "context": 8192,
+      "initial_hf_state_syncs": 1,
+      "steps": [
+        {
+          "position": 8192,
+          "input_token": 1439,
+          "output_token": 6599,
+          "numerics": {
+            "cosine": 0.9999810637584351,
+            "max_abs": 0.09748077392578125,
+            "rmse": 0.018589233765901155,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999810637584351,
+                "max_abs": 0.09748077392578125,
+                "rmse": 0.018589233765901155,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 8193,
+          "input_token": 6599,
+          "output_token": 944,
+          "numerics": {
+            "cosine": 0.9999408823555545,
+            "max_abs": 0.23236370086669922,
+            "rmse": 0.04736829478316771,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999408823555545,
+                "max_abs": 0.23236370086669922,
+                "rmse": 0.04736829478316771,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 8194,
+          "input_token": 944,
+          "output_token": 3658,
+          "numerics": {
+            "cosine": 0.9999506287622573,
+            "max_abs": 0.2153644561767578,
+            "rmse": 0.04269348448276974,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999506287622573,
+                "max_abs": 0.2153644561767578,
+                "rmse": 0.04269348448276974,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 8195,
+          "input_token": 3658,
+          "output_token": 303,
+          "numerics": {
+            "cosine": 0.9999607102074684,
+            "max_abs": 0.12593936920166016,
+            "rmse": 0.024206271968201288,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999607102074684,
+                "max_abs": 0.12593936920166016,
+                "rmse": 0.024206271968201288,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 8196,
+          "input_token": 303,
+          "output_token": 4145,
+          "numerics": {
+            "cosine": 0.9999511717535988,
+            "max_abs": 0.21875667572021484,
+            "rmse": 0.05106820759863132,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999511717535988,
+                "max_abs": 0.21875667572021484,
+                "rmse": 0.05106820759863132,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 8197,
+          "input_token": 4145,
+          "output_token": 3992,
+          "numerics": {
+            "cosine": 0.9999863605941202,
+            "max_abs": 0.11288070678710938,
+            "rmse": 0.021420463422718493,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999863605941202,
+                "max_abs": 0.11288070678710938,
+                "rmse": 0.021420463422718493,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 8198,
+          "input_token": 3992,
+          "output_token": 13,
+          "numerics": {
+            "cosine": 0.9999558725506784,
+            "max_abs": 0.09499168395996094,
+            "rmse": 0.017210290656025824,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999558725506784,
+                "max_abs": 0.09499168395996094,
+                "rmse": 0.017210290656025824,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        },
+        {
+          "position": 8199,
+          "input_token": 13,
+          "output_token": 357,
+          "numerics": {
+            "cosine": 0.9999504474771144,
+            "max_abs": 0.09195137023925781,
+            "rmse": 0.019549638746469148,
+            "finite": true,
+            "top1_match": true,
+            "requests": [
+              {
+                "cosine": 0.9999504474771144,
+                "max_abs": 0.09195137023925781,
+                "rmse": 0.019549638746469148,
+                "finite": true,
+                "top1_match": true
+              }
+            ],
+            "reference_maximum_match": true
+          },
+          "numerical_pass": true
+        }
+      ],
+      "comparison": "independent caches on identical consumed tokens; no state resync",
+      "numerical_pass": true
+    }
+  ],
+  "proposal": "p30",
+  "parent": "p29",
+  "tasks": 51376,
+  "workers": 170,
+  "plan_method": "round_robin",
+  "paired_to_start": {
+    "statistic": "median of independent ABBA and BAAB branch estimates; tracing off",
+    "runs": [
+      "../../searchwork/runs/final/start-abba/paired.json",
+      "../../searchwork/runs/final/start-baab/paired.json"
+    ],
+    "results": [
+      {
+        "context": 16,
+        "start_gpu_decode_us": 6976.807951927185,
+        "best_gpu_decode_us": 5580.551981925964,
+        "speedup": 1.2502003340392402,
+        "latency_reduction_pct": 20.012819323993813,
+        "logical_mbu": 0.8409816046894061
+      },
+      {
+        "context": 128,
+        "start_gpu_decode_us": 6989.07196521759,
+        "best_gpu_decode_us": 5585.296034812927,
+        "speedup": 1.251334203532809,
+        "latency_reduction_pct": 20.08529798220442,
+        "logical_mbu": 0.8406339480737751
+      },
+      {
+        "context": 1024,
+        "start_gpu_decode_us": 7139.664053916931,
+        "best_gpu_decode_us": 5618.135929107666,
+        "speedup": 1.2708243702197022,
+        "latency_reduction_pct": 21.31092042033169,
+        "logical_mbu": 0.8386364071278096
+      },
+      {
+        "context": 8192,
+        "start_gpu_decode_us": 8369.623899459839,
+        "best_gpu_decode_us": 5836.279988288879,
+        "speedup": 1.4340682620186807,
+        "latency_reduction_pct": 30.26831243079462,
+        "logical_mbu": 0.8297486309936625
+      }
+    ]
+  },
+  "paired_to_parent": {
+    "initial": "../../searchwork/runs/p30/pair/paired.json",
+    "repeat": "../../searchwork/runs/final/parent-baab/paired.json"
+  }
+}

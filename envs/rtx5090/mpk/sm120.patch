@@ -1,0 +1,300 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1e73412..d046fba 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -25,7 +25,13 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_LIST_DIR}/cmake)
+ 
+ #add_subdirectory(deps/cutlass)
+ 
+-set(CMAKE_CUDA_ARCHITECTURES "75;80;86;89;90")
++# The SM120 compatibility build supplies MIRAGE_CUDA_ARCHITECTURES=120.
++# Keep the upstream default for callers that do not request an override.
++if(DEFINED ENV{MIRAGE_CUDA_ARCHITECTURES})
++  set(CMAKE_CUDA_ARCHITECTURES "$ENV{MIRAGE_CUDA_ARCHITECTURES}")
++else()
++  set(CMAKE_CUDA_ARCHITECTURES "75;80;86;89;90")
++endif()
+ #set(CUTLASS_NVCC_ARCHS "80;86")
+ 
+ file(GLOB_RECURSE MIRAGE_SRCS
+@@ -177,7 +183,7 @@ endif()
+ include_directories(${FORMAL_VERIFIER_LIB})
+ list(APPEND MIRAGE_LINK_LIBS ${FORMAL_VERIFIER_LIBRARIES})
+ 
+-set_target_properties(mirage_runtime PROPERTIES CUDA_ARCHITECTURES "75;80;86;89;90")
++set_target_properties(mirage_runtime PROPERTIES CUDA_ARCHITECTURES "${CMAKE_CUDA_ARCHITECTURES}")
+ 
+ target_compile_features(mirage_runtime PUBLIC cxx_std_17)
+ 
+diff --git a/include/mirage/persistent_kernel/persistent_kernel.cuh b/include/mirage/persistent_kernel/persistent_kernel.cuh
+index 873e064..9fe2309 100644
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -1923,15 +1923,58 @@ extern "C" void
+                cudaMemcpyHostToDevice);
+   }
+ 
+-  // Set configuration for kernels
+-  cudaFuncSetAttribute(worker_kernel,
++  // Set configuration for kernels. Check the actual compiled SM120 resources
++  // before launching persistent, mutually dependent worker/scheduler blocks.
++#if MPK_TARGET_CC == 120
++  int port_device = 0, port_optin = 0, port_sms = 0;
++  CUDA_CHECK(cudaGetDevice(&port_device));
++  CUDA_CHECK(cudaDeviceGetAttribute(
++      &port_optin, cudaDevAttrMaxSharedMemoryPerBlockOptin, port_device));
++  CUDA_CHECK(cudaDeviceGetAttribute(
++      &port_sms, cudaDevAttrMultiProcessorCount, port_device));
++  cudaFuncAttributes port_worker{}, port_combined{};
++  CUDA_CHECK(cudaFuncGetAttributes(&port_worker, worker_kernel));
++  CUDA_CHECK(cudaFuncGetAttributes(&port_combined, persistent_kernel));
++  if (port_worker.sharedSizeBytes + MAX_DYNAMIC_SHARED_MEMORY_SIZE > port_optin ||
++      port_combined.sharedSizeBytes + MAX_DYNAMIC_SHARED_MEMORY_SIZE > port_optin) {
++    fprintf(stderr, "MPK SM120 shared-memory budget exceeds device limit: "
++                    "worker=%zu combined=%zu dynamic=%d limit=%d\n",
++            port_worker.sharedSizeBytes, port_combined.sharedSizeBytes,
++            MAX_DYNAMIC_SHARED_MEMORY_SIZE, port_optin);
++    exit(1);
++  }
++#endif
++  CUDA_CHECK(cudaFuncSetAttribute(worker_kernel,
+                        cudaFuncAttributeMaxDynamicSharedMemorySize,
+-                       MAX_DYNAMIC_SHARED_MEMORY_SIZE);
+-  cudaFuncSetAttribute(
+-      scheduler_kernel, cudaFuncAttributeMaxDynamicSharedMemorySize, 1024);
+-  cudaFuncSetAttribute(persistent_kernel,
++                       MAX_DYNAMIC_SHARED_MEMORY_SIZE));
++  CUDA_CHECK(cudaFuncSetAttribute(
++      scheduler_kernel, cudaFuncAttributeMaxDynamicSharedMemorySize, 1024));
++  CUDA_CHECK(cudaFuncSetAttribute(persistent_kernel,
+                        cudaFuncAttributeMaxDynamicSharedMemorySize,
+-                       MAX_DYNAMIC_SHARED_MEMORY_SIZE);
++                       MAX_DYNAMIC_SHARED_MEMORY_SIZE));
++#if MPK_TARGET_CC == 120
++  int port_worker_active = 0, port_scheduler_active = 0;
++  CUDA_CHECK(cudaOccupancyMaxActiveBlocksPerMultiprocessor(
++      &port_worker_active, worker_kernel, WORKER_NUM_THREADS,
++      MAX_DYNAMIC_SHARED_MEMORY_SIZE));
++  CUDA_CHECK(cudaOccupancyMaxActiveBlocksPerMultiprocessor(
++      &port_scheduler_active, scheduler_kernel, 32 * SCHEDULERS_PER_BLOCK, 0));
++  int port_scheduler_blocks = num_schedulers / SCHEDULERS_PER_BLOCK;
++  if (port_worker_active < 1 || port_scheduler_active < 1 ||
++      num_schedulers % SCHEDULERS_PER_BLOCK != 0 ||
++      num_workers + port_scheduler_blocks > port_sms) {
++    fprintf(stderr, "MPK SM120 persistent launch does not fit: "
++                    "workers=%d scheduler_blocks=%d SMs=%d residency=%d/%d\n",
++            num_workers, port_scheduler_blocks, port_sms,
++            port_worker_active, port_scheduler_active);
++    exit(1);
++  }
++  printf("MPK SM120 resources: static_smem=%zu dynamic_smem=%d regs/thread=%d "
++         "local_bytes/thread=%zu worker_residency=%d scheduler_residency=%d\n",
++         port_worker.sharedSizeBytes, MAX_DYNAMIC_SHARED_MEMORY_SIZE,
++         port_worker.numRegs, port_worker.localSizeBytes,
++         port_worker_active, port_scheduler_active);
++#endif
+   // Create worker and scheduler streams
+   cudaStreamCreateWithFlags(&global_runtime_config.worker_stream,
+                             cudaStreamNonBlocking);
+@@ -1940,7 +1983,7 @@ extern "C" void
+   // Create events
+   cudaEventCreateWithFlags(&global_runtime_config.prepare_done_event,
+                            cudaEventDisableTiming);
+-#ifdef MODE_OFFLINE
++#if defined(MODE_OFFLINE) || defined(MODE_ONLINE_NOTOKEN)
+   cudaEventCreateWithFlags(&global_runtime_config.worker_done_event,
+                            cudaEventDisableTiming);
+   cudaEventCreateWithFlags(&global_runtime_config.scheduler_done_event,
+@@ -1979,8 +2022,10 @@ extern "C" void launch_persistent_kernel(cudaStream_t default_stream) {
+   int num_schedulers = global_runtime_config.num_local_schedulers +
+                        global_runtime_config.num_remote_schedulers;
+   if (global_runtime_config.split_worker_scheduler) {
++#if !defined(MODE_ONLINE_NOTOKEN)
+     printf("worker kernel & scheduler kernel\n");
+     printf("smem size: %d\n", MAX_DYNAMIC_SHARED_MEMORY_SIZE);
++#endif
+ 
+     cudaStreamWaitEvent(global_runtime_config.worker_stream,
+                         global_runtime_config.prepare_done_event,
+@@ -2008,7 +2053,9 @@ extern "C" void launch_persistent_kernel(cudaStream_t default_stream) {
+         0 /*smem*/,
+         global_runtime_config.scheduler_stream>>>(global_runtime_config);
+ 
+-#ifdef MODE_OFFLINE
++// A finite online_notoken graph must rejoin the caller's stream. This
++    // closes the CUDA Graph capture fork and includes all scheduler work.
++#if defined(MODE_OFFLINE) || defined(MODE_ONLINE_NOTOKEN)
+     cudaEventRecord(global_runtime_config.worker_done_event,
+                     global_runtime_config.worker_stream);
+     cudaEventRecord(global_runtime_config.scheduler_done_event,
+@@ -2019,9 +2066,13 @@ extern "C" void launch_persistent_kernel(cudaStream_t default_stream) {
+     cudaStreamWaitEvent(
+         default_stream, global_runtime_config.scheduler_done_event, 0);
+ #endif
++#if !defined(MODE_ONLINE_NOTOKEN)
+     printf("Finished Launching Persistent Kernel (Async)\n");
++#endif
+   } else {
++#if !defined(MODE_ONLINE_NOTOKEN)
+     printf("a single persistent kernel\n");
++#endif
+     int num_sms_to_use = global_runtime_config.num_workers +
+                          num_schedulers / SCHEDULERS_PER_BLOCK;
+ #ifdef USE_NVSHMEM
+@@ -2031,18 +2082,25 @@ extern "C" void launch_persistent_kernel(cudaStream_t default_stream) {
+                                dim3(SINGLE_KERNEL_NUM_THREADS, 1, 1),
+                                args,
+                                MAX_DYNAMIC_SHARED_MEMORY_SIZE /*sharedmem*/,
+-                               0 /*stream*/);
++                               default_stream /*stream*/);
+ #else
+     persistent_kernel<<<dim3(num_sms_to_use, 1, 1),
+                         dim3(SINGLE_KERNEL_NUM_THREADS, 1, 1),
+-                        MAX_DYNAMIC_SHARED_MEMORY_SIZE /*smem*/>>>(
+-        global_runtime_config);
++                        MAX_DYNAMIC_SHARED_MEMORY_SIZE /*smem*/,
++                        default_stream>>>(global_runtime_config);
+ #endif
++#if defined(MODE_ONLINE_NOTOKEN)
++    // The caller owns synchronization; a device-wide sync invalidates capture.
++    cudaError_t err = cudaGetLastError();
++#else
+     cudaError_t err = cudaDeviceSynchronize();
++#endif
+     if (err != cudaSuccess) {
+       printf("CUDA kernel launch error: %s\n", cudaGetErrorString(err));
+     }
++#if !defined(MODE_ONLINE_NOTOKEN)
+     printf("Finished Launch Persistent Kernel\n");
++#endif
+   }
+ }
+ 
+@@ -2110,7 +2168,7 @@ extern "C" void finalize_persistent_kernel() {
+ #endif
+   // Free worker and scheduler streams
+   cudaEventDestroy(global_runtime_config.prepare_done_event);
+-#ifdef MODE_OFFLINE
++#if defined(MODE_OFFLINE) || defined(MODE_ONLINE_NOTOKEN)
+   cudaEventDestroy(global_runtime_config.worker_done_event);
+   cudaEventDestroy(global_runtime_config.scheduler_done_event);
+ #endif
+diff --git a/include/mirage/persistent_kernel/runtime_header.h b/include/mirage/persistent_kernel/runtime_header.h
+index 4c4b9e0..0c74f70 100644
+--- a/include/mirage/persistent_kernel/runtime_header.h
++++ b/include/mirage/persistent_kernel/runtime_header.h
+@@ -37,7 +37,11 @@ constexpr int WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE = 3 * 1024;
+ 
+ #if defined(MODE_ONLINE_NOTOKEN) || defined(MODE_MULTI_TURN)
+ // Have to be smaller for vllm compatibility, or program will stuck
+-#if MPK_TARGET_CC >= 90
++#if MPK_TARGET_CC == 120
++// SM120 has the 99 KiB per-block limit, not the data-center SM100 budget.
++constexpr int MAX_DYNAMIC_SHARED_MEMORY_SIZE =
++    99 * 1024 - WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE;
++#elif MPK_TARGET_CC >= 90
+ constexpr int MAX_DYNAMIC_SHARED_MEMORY_SIZE =
+     220 * 1024 - WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE;
+ #elif MPK_TARGET_CC >= 86
+@@ -51,7 +55,11 @@ constexpr int MAX_DYNAMIC_SHARED_MEMORY_SIZE =
+     163 * 1024 - WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE;
+ #endif
+ #else
+-#if MPK_TARGET_CC >= 90
++#if MPK_TARGET_CC == 120
++// SM120 has the 99 KiB per-block limit, not the data-center SM100 budget.
++constexpr int MAX_DYNAMIC_SHARED_MEMORY_SIZE =
++    99 * 1024 - WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE;
++#elif MPK_TARGET_CC >= 90
+ // B200: 228KB total smem. PR 651 MLA reduce adds ~16KB static smem
+ // (la_smem[MAX_SK*128]). Reduce dynamic budget to stay under total limit.
+ constexpr int MAX_DYNAMIC_SHARED_MEMORY_SIZE =
+diff --git a/include/mirage/persistent_kernel/tasks/ampere/linear_cutlass.cuh b/include/mirage/persistent_kernel/tasks/ampere/linear_cutlass.cuh
+index df47db9..bd5cd70 100644
+--- a/include/mirage/persistent_kernel/tasks/ampere/linear_cutlass.cuh
++++ b/include/mirage/persistent_kernel/tasks/ampere/linear_cutlass.cuh
+@@ -29,8 +29,8 @@ namespace kernel {
+ 
+ using bfloat16 = type::bfloat16_t;
+ 
+-// Use PIPE_MAX=2 for sm89 (Ada Lovelace) to avoid out of shared memory
+-#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ == 890)
++// SM89 and SM120 have the same 99 KiB per-block shared-memory limit.
++#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ == 890 || __CUDA_ARCH__ == 1200)
+ constexpr int DEFAULT_PIPE_MAX = 2;
+ #else
+ constexpr int DEFAULT_PIPE_MAX = 3;
+diff --git a/python/mirage/mpk/persistent_kernel.py b/python/mirage/mpk/persistent_kernel.py
+index 3fad5e7..3d54e46 100644
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -369,6 +369,10 @@ def get_compile_command(
+             "-DMIRAGE_GRACE_HOPPER",
+             "-DNDEBUG",
+         ] + (["-DMIRAGE_ENABLE_PROFILER"] if profiling else [])
++    elif target_cc == 120:
++        # SM120 does not support the SM100 TCGen05 implementation. Recompile
++        # the registered Ampere MMA/cp.async tasks for the real architecture.
++        specific_cmd = ["-gencode=arch=compute_120,code=sm_120"]
+     elif target_cc in (100, 103):
+         # B200 (10.0) and B300 (10.3): same task code, arch-specific build
+         specific_cmd = [
+@@ -882,7 +886,7 @@ class PersistentKernel:
+         tb_graph.new_input(weight, (-1, -1, -1), 0, True)
+         tb_graph.new_input(output, (0, -1, -1), 1, True)
+         self.kn_graph.customized([input, weight, output], tb_graph)
+-        self.kn_graph.register_task(tb_graph, "rmsnorm_hopper" if self.target_cc >= 90 else "rmsnorm")
++        self.kn_graph.register_task(tb_graph, "rmsnorm_hopper" if 90 <= self.target_cc < 120 else "rmsnorm")
+ 
+     def rmsnorm_linear_layer(
+         self,
+@@ -1433,7 +1437,16 @@ class PersistentKernel:
+         elif self.target_cc == 100:
+             self.kn_graph.register_task(tb_graph, "paged_attention_sm100", params)
+         else:
+-            self.kn_graph.register_task(tb_graph, "paged_attention", params)
++            # The Ampere registration has a legacy, fixed 10-field ABI. Its
++            # last two fields are group/stride, not rotary_dim/epsilon.
++            assert q_len_override == 0 and tail_offset == 0
++            assert effective_rotary_dim == head_dim
++            assert eps_bits == default_eps_bits
++            assert window_size == 0 and not has_sink
++            ampere_params = [num_q_heads, num_kv_heads, qk_norm, rotary_embed,
++                             self.max_seq_length, block_size, 0, 0,
++                             group_id, stride_field]
++            self.kn_graph.register_task(tb_graph, "paged_attention", ampere_params)
+ 
+     
+     def paged_attention_split_kv_layer(
+@@ -2445,7 +2458,7 @@ class PersistentKernel:
+                 # self.kn_graph.register_task(tb_graph, "linear_cutlass_hopper")
+             else:
+                 self.kn_graph.register_task(tb_graph, "linear_swapAB_hopper")
+-        elif self.target_cc >= 80 and self.target_cc < 90:
++        elif 80 <= self.target_cc < 90 or self.target_cc == 120:
+             self.kn_graph.register_task(tb_graph, "linear")
+         else:
+             assert False, f"Unsupported compute capability: {self.target_cc}"
+@@ -2484,7 +2497,7 @@ class PersistentKernel:
+                 self.kn_graph.register_task(tb_graph, "linear_swapAB_with_residual_hopper", params)
+             else:
+                 self.kn_graph.register_task(tb_graph, "linear_swapAB_with_residual_hopper", params)
+-        elif self.target_cc >= 80 and self.target_cc < 90:
++        elif 80 <= self.target_cc < 90 or self.target_cc == 120:
+             self.kn_graph.register_task(tb_graph, "linear_with_residual")
+         else:
+             assert False, f"Unsupported compute capability: {self.target_cc}"
+diff --git a/python/mirage/utils.py b/python/mirage/utils.py
+index c89b6e7..b55b8d7 100644
+--- a/python/mirage/utils.py
++++ b/python/mirage/utils.py
+@@ -12,6 +12,9 @@ def get_shared_memory_capacity(target_cc):
+     elif target_cc == 89:
+         # A6000 GPUs
+         return 99 * 1024
++    elif target_cc == 120:
++        # SM120 consumer Blackwell: 99 KiB opt-in per block.
++        return 99 * 1024
+     elif target_cc == 90:
+         # H100 GPUs
+         return 223 * 1024

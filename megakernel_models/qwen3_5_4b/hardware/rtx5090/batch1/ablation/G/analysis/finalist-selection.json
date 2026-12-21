@@ -1,0 +1,21 @@
+{
+  "criterion": "equal-weight geometric mean of four paired speedups vs start; all four HF validations and speedups required",
+  "ranked": [
+    {
+      "id": "d29",
+      "geomean_speedup": 1.2583810485801783
+    },
+    {
+      "id": "d26",
+      "geomean_speedup": 1.2528357584234389
+    },
+    {
+      "id": "d28",
+      "geomean_speedup": 1.2519282777571812
+    },
+    {
+      "id": "d27",
+      "geomean_speedup": 1.173480640845976
+    }
+  ]
+}

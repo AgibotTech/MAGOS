@@ -1,0 +1,168 @@
+{
+  "megakernel": {
+    "graph_nodes_with_timestamps": 4,
+    "pm_replay_passes": 1,
+    "graph_span_us": 985.024,
+    "pm_spacing_median_us": 3.008,
+    "first_node_ns": "1796157502033346496",
+    "last_node_ns": "1796157502034331520",
+    "pm_bins": 329,
+    "graph_read_GB": 1.3149361102978723,
+    "graph_write_GB": 0.01559350740425532,
+    "graph_mean_GB_s": 1350.7585781687833,
+    "unprofiled_event_median_us": 975.5200147628784,
+    "unprofiled_samples": 31,
+    "logits": {
+      "cosine": 0.9998818192757275,
+      "max_abs": 0.2801837921142578,
+      "rmse": 0.05288440351938414,
+      "finite": true,
+      "top1_match": true,
+      "requests": [
+        {
+          "cosine": 0.9999004522857937,
+          "max_abs": 0.1469268798828125,
+          "rmse": 0.03305374192470858,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.9999541217289791,
+          "max_abs": 0.22301387786865234,
+          "rmse": 0.04664121483738522,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.9999718584103026,
+          "max_abs": 0.2088775634765625,
+          "rmse": 0.03685472213256065,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.9999239971107654,
+          "max_abs": 0.2801837921142578,
+          "rmse": 0.05288440351938414,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.999955613764571,
+          "max_abs": 0.13250410556793213,
+          "rmse": 0.029195072427088724,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.9999543123745351,
+          "max_abs": 0.15835720300674438,
+          "rmse": 0.03613873875389177,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.9998818192757275,
+          "max_abs": 0.14960670471191406,
+          "rmse": 0.04939798640107795,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.9999196655746914,
+          "max_abs": 0.1818232536315918,
+          "rmse": 0.039427931319290545,
+          "finite": true,
+          "top1_match": true
+        }
+      ]
+    },
+    "independent_read_GB": 1.315817472,
+    "independent_write_GB": 0.015224832,
+    "independent_total_GB": 1.331042304,
+    "pm_vs_independent_total_pct": -0.03851765615048297
+  },
+  "sglang": {
+    "graph_nodes_with_timestamps": 368,
+    "pm_replay_passes": 1,
+    "graph_span_us": 1477.536,
+    "pm_spacing_median_us": 3.008,
+    "first_node_ns": "1796158553838135008",
+    "last_node_ns": "1796158553839612544",
+    "pm_bins": 492,
+    "graph_read_GB": 1.312830698212766,
+    "graph_write_GB": 0.014817263659574467,
+    "graph_mean_GB_s": 898.5554070238156,
+    "unprofiled_event_median_us": 1438.3679628372192,
+    "unprofiled_samples": 31,
+    "logits": {
+      "cosine": 0.998640077767933,
+      "max_abs": 1.0,
+      "rmse": 0.23393531065806727,
+      "finite": true,
+      "top1_match": true,
+      "requests": [
+        {
+          "cosine": 0.9998682422529521,
+          "max_abs": 0.25,
+          "rmse": 0.04344529167947998,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.9997435029650403,
+          "max_abs": 0.4375,
+          "rmse": 0.08596212314927322,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.9999261563311457,
+          "max_abs": 0.265625,
+          "rmse": 0.06424742204983723,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.998640077767933,
+          "max_abs": 1.0,
+          "rmse": 0.23393531065806727,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.9999197424365099,
+          "max_abs": 0.1910400390625,
+          "rmse": 0.04050658575759277,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.9998571914926051,
+          "max_abs": 0.25,
+          "rmse": 0.06962135658436878,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.9999125086533505,
+          "max_abs": 0.1875,
+          "rmse": 0.03929483064556587,
+          "finite": true,
+          "top1_match": true
+        },
+        {
+          "cosine": 0.9998458641029899,
+          "max_abs": 0.3125,
+          "rmse": 0.055832342981504975,
+          "finite": true,
+          "top1_match": true
+        }
+      ]
+    },
+    "independent_read_GB": 1.311936512,
+    "independent_write_GB": 0.017276416,
+    "independent_total_GB": 1.329212928,
+    "pm_vs_independent_total_pct": -0.1177363005349541
+  }
+}

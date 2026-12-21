@@ -1,0 +1,39 @@
+# H100 SXM device limits queried with the CUDA driver.
+name: h100
+device:
+  name: NVIDIA H100 80GB HBM3
+  vendor: nvidia
+  compute_capability:
+  - 9
+  - 0
+  arch: sm_90a
+  sm_count: 132
+  warp_size: 32
+  max_threads_per_block: 1024
+  max_threads_per_sm: 2048
+  max_blocks_per_sm: 32
+  registers_per_sm: 65536
+  registers_per_block: 65536
+  max_registers_per_thread: 255
+  smem_per_sm_bytes: 233472
+  smem_per_block_optin_bytes: 232448
+  smem_reserved_per_block_bytes: 1024
+  l2_cache_bytes: 52428800
+  gmem_bytes: 85049802752
+  gmem_bandwidth_gbps: 3352.3
+  sm_clock_mhz: 1980
+features:
+  mbarrier: true
+  tma: true
+  cluster_launch: true
+  setmaxnreg: true
+  wgmma: true
+  tcgen05: false
+  tmem: false
+  mma_sync_dtypes:
+  - f16
+  - bf16
+  - tf32
+  - s8
+  - e4m3
+  - e5m2

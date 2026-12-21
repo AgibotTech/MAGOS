@@ -1,0 +1,14 @@
+model_id: meta-llama/Llama-3.2-3B
+precision: bf16
+dims:
+  hidden: 3072
+  inter: 8192
+  layers: 28
+  heads: 24
+  kv_heads: 8
+  head_dim: 128
+  vocab: 128256
+  eps: 1.0e-05
+runtime: Megatemplate
+targets:
+  rtx4090d: [8]
