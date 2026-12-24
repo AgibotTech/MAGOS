@@ -1,5 +1,11 @@
 # MAGOS: An Autonomous Megakernel Agent for Jointly Optimizing Task Graphs, Operators, and Schedules
 
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.36795"><img src="https://img.shields.io/badge/arXiv-2612.36795-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv 2612.36795"></a>&nbsp;<a href="https://arxiv.org/pdf/2612.36795"><img src="https://img.shields.io/badge/Paper-PDF-2563EB" alt="Paper PDF"></a>&nbsp;<a href="https://github.com/AgibotTech/MAGOS"><img src="https://img.shields.io/badge/GitHub-181717?logo=github&amp;logoColor=white" alt="GitHub"></a>
+</p>
+
+![MAGOS uses GPU traces and a skill library to optimize the task graph, operators, and schedule, then checks output accuracy and latency.](paper/figures/gos_overview.png)
+
 MAGOS builds and tunes GPU megakernels for single-step LLM decoding. The agent uses GPU traces to locate stalls, revises the **task graph (G)**, **operators (O)**, or **schedule (S)**, then measures latency and checks logits against a Hugging Face reference.
 
 The release covers [17 targets across 9 models](megakernel_models/README.md#target-matrix). Each target fixes the model, GPU, and batch size. MAGOS uses one plan for all four context lengths (16, 128, 1,024, and 8,192 tokens).
